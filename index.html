@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Financial Freedom Workbook</title>
+<meta name="description" content="Free, interactive money tools for every stage of life: paycheck, budget, emergency fund, debt payoff, car and house affordability, investing, fees, and retirement. Everything stays in your browser.">
+<meta property="og:title" content="Financial Freedom Workbook">
+<meta property="og:description" content="Interactive money tools for every stage of life. Change any yellow box and everything updates.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231A2233'/%3E%3Cpath d='M14 46 L28 32 L36 40 L50 20' stroke='%23CFB991' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{--paper:#FBF9F5;--navy:#1A2233;--gold:#CFB991;--gold-d:#8E6F3E;--in:#FFF2CC;--in-b:#E6C76B;--out:#E2EFDA;--key:#C6E0B4;--line:#E4DED3;--muted:#5d6472;--red:#B42318;--green:#2E7D32;--ink:#1d2330;
+--r:10px;--shadow:0 1px 2px rgba(26,34,51,.06),0 4px 16px rgba(26,34,51,.06)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:#1F4E79}
+header.top{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;display:flex;align-items:center;gap:16px;padding:10px 22px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+header.top .brand{font-weight:800;letter-spacing:.02em;font-size:17px;white-space:nowrap}
+header.top .brand span{color:var(--gold)}
+header.top .sp{flex:1}
+header.top button,header.top a.btn{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer;text-decoration:none;white-space:nowrap}
+header.top button:hover,header.top a.btn:hover{background:rgba(255,255,255,.1)}
+header.top a.btn.gold{background:var(--gold);color:var(--navy);border-color:var(--gold);font-weight:700}
+.wrap{display:grid;grid-template-columns:236px 1fr;min-height:calc(100vh - 54px)}
+nav.side{display:flex;flex-direction:column;border-right:1px solid var(--line);padding:18px 12px;position:sticky;top:54px;height:calc(100vh - 54px);overflow:auto;background:#F6F2EA}
+nav.side .grp{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-d);margin:16px 10px 6px}
+nav.side a{display:block;padding:7px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14px}
+nav.side a:hover{background:#ECE5D8}
+nav.side a.on{background:var(--navy);color:#fff;font-weight:600}
+main{padding:26px 34px 60px;max-width:1080px;width:100%}
+.tab{display:none}.tab.on{display:block}
+h1.t{margin:0 0 4px;font-size:28px;line-height:1.2;color:var(--navy)}
+p.sub{margin:0 0 22px;color:var(--muted)}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);margin:0 0 20px;overflow:hidden}
+.card>h2{margin:0;padding:10px 16px;background:var(--gold);color:var(--navy);font-size:14px;letter-spacing:.04em;text-transform:uppercase}
+.card .body{padding:8px 16px 14px}
+.row{display:grid;grid-template-columns:minmax(220px,1.15fr) 170px 1.4fr;gap:12px;align-items:center;padding:6px 0;border-bottom:1px dashed #EEE8DD}
+.row:last-child{border-bottom:none}
+.two .row{grid-template-columns:1fr 140px}.two .row .note{grid-column:1/-1;margin-top:-4px}
+.row .lab{font-weight:500}.row .lab.b{font-weight:800}
+.row .note{color:var(--muted);font-size:13px}
+.row .note.strong{color:var(--ink);font-weight:700}
+.val{padding:6px 10px;border-radius:7px;text-align:right;font-variant-numeric:tabular-nums;border:1px solid transparent}
+.val.out{background:var(--out);font-weight:700}
+.val.key{background:var(--key);font-weight:800;font-size:17px}
+.val.big{font-size:21px}
+.val.link{color:var(--green);font-weight:600}
+.neg{color:var(--red)}
+.inp{display:flex;align-items:center;background:var(--in);border:1px solid var(--in-b);border-radius:7px;padding:0 8px;transition:box-shadow .15s}
+.inp:focus-within{box-shadow:0 0 0 3px rgba(207,185,145,.55);border-color:var(--gold-d)}
+.inp span{color:#7a6a3a;font-size:13px}
+.inp input{border:0;background:transparent;font:inherit;width:100%;padding:6px 2px;text-align:right;outline:none;font-variant-numeric:tabular-nums;color:var(--ink)}
+.inp.txt input{text-align:left}
+table.g{width:100%;border-collapse:collapse;font-size:14px}
+table.g th{background:#EFEBE3;text-align:right;font-size:12px;text-transform:uppercase;letter-spacing:.03em;padding:8px;color:#3b4252;vertical-align:bottom}
+table.g th:first-child,table.g td:first-child{text-align:left}
+table.g td{padding:5px 8px;border-bottom:1px solid #F0EBE2;text-align:right;font-variant-numeric:tabular-nums}
+table.g td .inp{min-width:90px}
+table.g td .inp.txt{min-width:190px}
+table.g tr.tot td{font-weight:800;background:#F7F4EE}
+table.g tr.hl td{background:#F3F8EF}
+.callout{margin:12px 0 4px;padding:12px 14px;border-radius:8px;background:var(--out);font-weight:700;border-left:4px solid var(--green)}
+.callout.gold{background:#FBF3E0;border-left-color:var(--gold-d)}
+.para{margin:8px 0;color:var(--ink)}
+.small{font-size:13px;color:var(--muted)}
+.notes{background:#F1EEE8;border-radius:var(--r);padding:12px 16px;margin-top:10px;font-size:13px;color:var(--muted)}
+.notes b{color:var(--ink);display:block;margin-bottom:4px;text-transform:uppercase;font-size:12px;letter-spacing:.05em}
+.notes p{margin:6px 0}
+.chartbox{position:relative;height:300px;padding:10px 16px 16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.tile{display:block;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow);transition:transform .12s,border-color .12s}
+.tile:hover{transform:translateY(-2px);border-color:var(--gold)}
+.tile b{display:block;color:var(--navy);margin-bottom:4px}
+.tile span{font-size:13px;color:var(--muted)}
+.hero{background:var(--navy);color:#fff;border-radius:14px;padding:26px 28px;margin-bottom:22px;position:relative;overflow:hidden}
+.hero h1{margin:0 0 6px;font-size:30px}.hero h1 span{color:var(--gold)}
+.hero p{margin:0;color:#d5d9e2}
+.hero .big{margin-top:16px;font-size:18px;color:#fff;max-width:760px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:13px}
+.legend i{display:inline-block;width:16px;height:16px;border-radius:4px;vertical-align:-3px;margin-right:6px;border:1px solid rgba(0,0,0,.1)}
+ol.steps{margin:6px 0;padding-left:20px}ol.steps li{margin:6px 0}
+ul.tips{margin:6px 0;padding-left:20px}ul.tips li{margin:6px 0}
+details summary{cursor:pointer;color:#1F4E79;font-weight:600;padding:8px 0}
+footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);margin-top:30px;padding-top:12px}
+.badge{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:#E8EEF7;color:#1F4E79;font-weight:700}
+.badge.bad{background:#FDECEA;color:var(--red)}.badge.good{background:#E6F4EA;color:var(--green)}
+@media (max-width:860px){
+ .wrap{grid-template-columns:1fr}
+ nav.side{position:sticky;top:54px;height:auto;display:flex;overflow-x:auto;gap:4px;padding:8px;z-index:10;border-right:0;border-bottom:1px solid var(--line)}
+ nav.side .grp{display:none}nav.side a{white-space:nowrap}
+ main{padding:18px 14px 50px}
+ .row{grid-template-columns:1fr 150px}.row .note{grid-column:1/-1;margin-top:-4px}
+ .two{grid-template-columns:1fr}
+ header.top .hide-sm{display:none}
+ table.g{font-size:13px}.scroll{overflow-x:auto}
+}
+@media print{
+ header.top,nav.side,footer .noprint{display:none}.wrap{display:block}main{padding:0;max-width:none}
+ .card{box-shadow:none;break-inside:avoid}.inp{background:#FFF8DD}
+}
+
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+button.btn{font:inherit;font-size:14px;padding:7px 14px;border-radius:8px;border:1px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
+button.btn:hover{background:#F1EEE8}
+button.btn.primary{background:var(--navy);color:#fff;font-weight:700}
+button.btn.primary:hover{background:#2a3550}
+button.btn.add{margin-top:10px;font-size:13px;border-style:dashed}
+button.x{border:0;background:transparent;color:#9aa3b2;font-size:18px;cursor:pointer;line-height:1;padding:2px 6px;border-radius:6px}
+button.x:hover{color:var(--red);background:#FDECEA}
+table.nwt td .inp{min-width:105px}
+table.nwt td .inp.txt{min-width:230px}
+.inp input::placeholder{color:#b3a37a;font-style:italic}
+table.nwt td:nth-last-child(2){min-width:170px;text-align:left}
+
+
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">Financial Freedom <span>Workbook</span></div>
+  <div class="sp"></div>
+  <a class="btn gold" href="Financial_Freedom_Workbook.xlsx" download>Download the Excel version</a>
+  <button id="print" class="hide-sm" type="button">Print this page</button>
+  <button id="reset" type="button">Reset to example</button>
+</header>
+<div class="wrap">
+  <nav class="side" id="nav" aria-label="Workbook tabs"></nav>
+  <main id="main"></main>
+</div>
+<noscript><p style="padding:20px">This workbook needs JavaScript turned on.</p></noscript>
+<script>
+/* Financial Freedom Workbook — calculation engine.
+   A line-by-line port of the Excel workbook (v3). Pure functions: compute(S) -> O. */
+
+const DEFAULTS = {
+  // About You
+  name: "", age: 20, retAge: 65, salary: 80000, k401: 0.06, match: 0.06, saved: 0,
+  ret: 0.10, infl: 0.033, strong: 0.121, hys: 0.04,
+  stdDed: 16100, stateRate: 0.0295, countyRate: 0.0202, exemption: 1000,
+  ssRate: 0.062, ssCap: 184500, medRate: 0.0145,
+  br_rate: [0.10, 0.12, 0.22, 0.24, 0.32, 0.35, 0.37],
+  br_over: [0, 12400, 50400, 105700, 201775, 256225, 640600],
+  lim401: 24500, lim401_50: 32500, limIRA: 7500,
+  // Paycheck
+  health: 1800, dental: 400,
+  // Budget
+  needs: [["Rent (split with a roommate)", 1000], ["Utilities (electric / water / gas)", 110], ["Internet", 50],
+          ["Cell phone", 60], ["Groceries", 320], ["Gas / transportation", 110], ["Car payment", 250],
+          ["Car insurance", 120], ["Renter's insurance", 15], ["Student loan (minimum payment)", 325]],
+  wants: [["Dining out", 180], ["Entertainment / streaming", 90], ["Subscriptions", 40],
+          ["Shopping / clothes", 120], ["Hobbies", 80], ["Travel fund", 150]],
+  saves: [["Emergency fund", 300], ["Roth IRA", 625], ["Extra student loan payoff", 150]],
+  // Goals
+  efMonths: 6, efSaved: 2000,
+  goals: [["Next car (down payment)", 6000, 1000, "2028-06-30"], ["Vacation", 2500, 300, "2027-07-31"],
+          ["Holidays & gifts", 1200, 0, "2027-12-15"], ["House down payment (20%)", 70000, 5000, "2031-12-31"],
+          ["Wedding", 15000, 0, "2029-06-30"], ["", null, null, ""]],
+  // Debt
+  debts: [["Credit card", 4500, 0.2499, 135], ["Store card", 1200, 0.2999, 40], ["Medical bill (0% plan)", 900, 0, 50],
+          ["Car loan", 10900, 0.075, 250], ["Student loan", 21800, 0.055, 325]],
+  extra: 150,
+  cardBal: 5000, cardApr: 0.2499, cardMinPct: 0.01, cardFloor: 25, cardFixed: 200,
+  // Big purchases
+  carPrice: 28000, carDown: 0.20, carApr: 0.07, carTerm: 48, carIns: 120, carGas: 110, carMaint: 900,
+  homePrice: 350000, homeDown: 0.20, homeRate: 0.065, homeTerm: 30, propTax: 0.0077, homeIns: 1800,
+  hoa: 0, pmi: 0.006, closing: 0.03, extraPrin: 200,
+  // The 1M Number
+  m1Initial: 0, m1Monthly: 335, m1Years: 45,
+  // Time value of money (rows: start, monthly, years; rate is linked)
+  tvYour: [0, 335, null, 45], tvStart: [0, 0, 7500, 0, 0, 0], tvYears: [45, 30, 45, 45, 45, 45],
+  // 401K tab
+  raise: 0.02,
+  // Fee drag
+  fdStart: 0, fdMonthly: 500,
+  fdOpts: [["Total-market index fund", 0.0003], ["Target-date index fund", 0.0012],
+           ["Typical actively managed fund", 0.0065], ["Index funds + financial advisor at 1%", 0.0103],
+           ["Active funds + financial advisor at 1%", 0.0165], ["Variable annuity (typical all-in)", 0.0225]],
+  // Retirement number
+  target: 3000000, swr: 0.04, stress1: 0.06, stress2: 0.08,
+  // Net worth: years oldest -> newest; each line is [label, [value per year], tip]
+  nwYears: ["2025", "2026", "2027"],
+  nw: {
+    cash: [["Checking account", [1900, 2800, null], "Keep about one month of spending here"],
+           ["High-yield savings (emergency fund)", [6000, 11500, null], "Goal: 3-6 months of needs (see Goals)"],
+           ["Cash, Venmo & PayPal balances", [300, 250, null], ""],
+           ["Security deposits (refundable)", [1000, 1000, null], "Yours back if you leave the place clean"]],
+    taxable: [["Brokerage account (index funds)", [2200, 4800, null], ""],
+              ["Employee stock purchase plan (ESPP)", [0, 2100, null], "Don't let employer stock become a big slice"],
+              ["Crypto", [900, 600, null], "Volatile: keep it small"]],
+    retire: [["401K (your contribution + employer match)", [20400, 32800, null], "See the 401K + Match tab"],
+             ["Roth IRA", [3100, 5000, null], "See The $1M Number tab"],
+             ["HSA (invested)", [1600, 3300, null], "Tax-free in, growth, and out for medical costs"]],
+    property: [["Home (estimated market value)", [null, null, null], "What it would sell for, minus ~6% selling costs"],
+               ["Car (private-party value)", [18000, 15500, null], "Use resale value, not what you paid"],
+               ["Furniture & electronics (resale value)", [3000, 2500, null], "What would it sell for used?"],
+               ["Bike, sports gear & collectibles", [900, 800, null], ""]],
+    liab: [["Mortgage balance", [null, null, null], "From your lender's statement"],
+           ["Student loans", [26400, 21800, null], "Check studentaid.gov for federal balances"],
+           ["Auto loan", [14200, 10900, null], ""],
+           ["Credit card balance", [1200, 650, null], "Pay the full statement balance every month"],
+           ["Buy now, pay later / personal loans", [350, 0, null], ""],
+           ["Medical bills & other debts", [0, 0, null], ""]]
+  }
+};
+
+/* ---------- Excel-equivalent finance helpers ---------- */
+const n = v => (typeof v === "number" && isFinite(v)) ? v : 0;
+// Excel: -FV(rate, nper, pmt, pv, 0)  (value of contributions + starting amount)
+function fvPos(rate, nper, pmt, pv) {
+  if (rate === 0) return pmt * nper + pv;
+  const g = Math.pow(1 + rate, nper);
+  return pmt * (g - 1) / rate + pv * g;
+}
+// Excel: -PMT(rate, nper, pv)  (payment on a loan of pv)
+function pmtPos(rate, nper, pv, fv = 0) {
+  if (nper <= 0) return 0;
+  if (rate === 0) return (pv + fv) / nper;
+  const g = Math.pow(1 + rate, nper);
+  return (pv * g + fv) * rate / (g - 1);
+}
+// Excel: NPER(rate, -pmt, pv)  months to pay off pv with payment pmt; NaN if never
+function nperLoan(rate, pmt, pv) {
+  if (pv <= 0) return 0;
+  if (rate === 0) return pmt > 0 ? pv / pmt : NaN;
+  if (pmt <= pv * rate) return NaN;
+  return -Math.log(1 - pv * rate / pmt) / Math.log(1 + rate);
+}
+// Excel: NPER(rate, -pmt, -pv, fv)  months to grow pv to fv with deposits pmt
+function nperSave(rate, pmt, pv, fv) {
+  if (rate === 0) return pmt > 0 ? (fv - pv) / pmt : NaN;
+  const num = fv * rate + pmt, den = pv * rate + pmt;
+  if (den <= 0 || num <= 0) return NaN;
+  return Math.log(num / den) / Math.log(1 + rate);
+}
+// Excel: PV(rate, nper, -pmt)
+function pvPos(rate, nper, pmt) {
+  if (rate === 0) return pmt * nper;
+  return pmt * (1 - Math.pow(1 + rate, -nper)) / rate;
+}
+const mRate = r => Math.pow(1 + r, 1 / 12) - 1;          // effective-annual -> monthly
+const realOf = (nom, inf) => (1 + nom) / (1 + inf) - 1;
+function addMonths(d, m) { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setMonth(x.getMonth() + m); return x; }
+
+/* ---------- Debt simulation (mirrors the Debt Engine sheet) ---------- */
+function simulateDebts(debts, budget, priority, months = 360) {
+  const k = debts.length;
+  let bal = debts.map(d => n(d.bal));
+  const totals = [bal.reduce((a, b) => a + b, 0)], perPaid = debts.map(() => null);
+  let interest = 0;
+  const balHist = [bal.slice()];
+  for (let m = 1; m <= months; m++) {
+    const after = bal.map((b, i) => b * (1 + debts[i].rate));
+    interest += bal.reduce((s, b, i) => s + b * debts[i].rate, 0);
+    const need = after.map((a, i) => Math.max(0, a - debts[i].min));
+    let pool = Math.max(0, budget - (after.reduce((a, b) => a + b, 0) - need.reduce((a, b) => a + b, 0)));
+    const nb = need.map((nd, i) => {
+      const ahead = need.reduce((s, x, j) => s + (priority[j] < priority[i] ? x : 0), 0);
+      return nd - Math.min(nd, Math.max(0, pool - ahead));
+    });
+    bal = nb; balHist.push(bal.slice());
+    totals.push(bal.reduce((a, b) => a + b, 0));
+  }
+  const countPos = arr => arr.slice(1).filter(v => v > 0.01).length;
+  const start = debts.reduce((s, d) => s + n(d.bal), 0);
+  const monthsToFree = start <= 0 ? 0 : (totals[months] > 0.01 ? "30+ yrs" : countPos(totals) + 1);
+  for (let i = 0; i < k; i++) {
+    if (n(debts[i].bal) <= 0) { perPaid[i] = ""; continue; }
+    const col = balHist.map(r => r[i]);
+    perPaid[i] = col[months] > 0.01 ? "30+ yrs" : countPos(col) + 1;
+  }
+  const nums = perPaid.filter(v => typeof v === "number");
+  return { months: monthsToFree, interest, perPaid, first: nums.length ? Math.min(...nums) : "—", totals };
+}
+
+function rankSnowball(debts) {
+  return debts.map((d, i) => debts.filter((e, j) => n(e.bal) < n(d.bal) || (n(e.bal) === n(d.bal) && j < i)).length + 1);
+}
+function rankAvalanche(debts) {
+  return debts.map((d, i) => debts.filter((e, j) => e.rate > d.rate || (e.rate === d.rate && j < i)).length + 1);
+}
+
+/* ---------- The whole workbook ---------- */
+function compute(S, today = new Date()) {
+  const O = {};
+  // About You
+  O.years = Math.max(0, S.retAge - S.age);
+  O.real = realOf(S.ret, S.infl);
+  O.strongReal = realOf(S.strong, S.infl);
+  O.step = S.br_rate.map((r, i) => i === 0 ? r : r - S.br_rate[i - 1]);
+
+  // Paycheck
+  const g = S.salary, k = g * S.k401;
+  O.taxable = Math.max(0, g - k - S.health - S.dental - S.stdDed);
+  O.fedTax = S.br_over.reduce((s, over, i) => s + (O.taxable > over ? (O.taxable - over) * O.step[i] : 0), 0);
+  let top = S.br_rate[0];
+  S.br_over.forEach((over, i) => { if (O.taxable >= over) top = S.br_rate[i]; });
+  O.topRate = top;
+  O.effFed = g === 0 ? 0 : O.fedTax / g;
+  O.stTaxable = Math.max(0, g - k - S.health - S.dental - S.exemption);
+  O.lines = {
+    gross: g, k401: -k, health: -S.health, dental: -S.dental, fed: -O.fedTax,
+    state: -O.stTaxable * S.stateRate, county: -O.stTaxable * S.countyRate,
+    ss: -Math.min(g - S.health - S.dental, S.ssCap) * S.ssRate,
+    med: -(g - S.health - S.dental) * S.medRate
+  };
+  O.netAnnual = Object.values(O.lines).reduce((a, b) => a + b, 0);
+  O.netMonthly = O.netAnnual / 12;
+  O.biweekly = O.netAnnual / 26;
+  O.lostShare = g === 0 ? 0 : 1 - O.netAnnual / g;
+  O.taxSaved = k * (top + S.stateRate + S.countyRate);
+  O.dollarCost = 1 - (top + S.stateRate + S.countyRate);
+  O.grossM = g / 12;
+
+  // Budget
+  const sum = a => a.reduce((s, x) => s + n(x[1]), 0);
+  O.needsT = sum(S.needs); O.wantsT = sum(S.wants); O.savesT = sum(S.saves);
+  O.needsP = O.needsT / O.netMonthly; O.wantsP = O.wantsT / O.netMonthly; O.savesP = O.savesT / O.netMonthly;
+  O.assigned = O.needsT + O.wantsT + O.savesT;
+  O.leftover = O.netMonthly - O.assigned;
+  O.k401M = g * S.k401 / 12;
+  O.matchM = g * S.match / 12;
+  const roth = n(S.saves[1][1]);
+  O.retRate = (roth + O.k401M + O.matchM) / O.grossM;
+  O.carBudget = O.grossM * 0.10;
+  O.carNow = n(S.needs[5][1]) + n(S.needs[6][1]) + n(S.needs[7][1]);
+  O.mortCeil = O.grossM * 0.28;
+  O.debtCeil = O.grossM * 0.36;
+
+  // Goals & emergency fund
+  O.efNeeds = O.needsT;
+  O.efTarget = O.efNeeds * S.efMonths;
+  O.efDeposit = n(S.saves[0][1]);
+  O.efPct = O.efTarget === 0 ? 1 : Math.min(1, S.efSaved / O.efTarget);
+  O.efMonths = S.efSaved >= O.efTarget ? 0 : (O.efDeposit <= 0 ? "Never at $0/mo" : nperSave(S.hys / 12, O.efDeposit, S.efSaved, O.efTarget));
+  O.efDate = S.efSaved >= O.efTarget ? "Done!" : (typeof O.efMonths === "number" ? addMonths(today, Math.ceil(O.efMonths)) : "—");
+  O.goals = S.goals.map(([name, tgt, sv, date]) => {
+    if (tgt == null || tgt === "" || !date) return { left: "", per: "" };
+    const d = new Date(date + "T00:00:00");
+    const left = Math.max(1, Math.round((d - new Date(today.getFullYear(), today.getMonth(), today.getDate())) / 86400000 / 30.4375));
+    return { left, per: 0 };
+  });
+  // Excel: MAX(0, -PMT(r, months, -saved, target)) — the monthly deposit that reaches the target
+  O.goals.forEach((x, i) => {
+    if (x.left === "") return;
+    const r = S.hys / 12, nn = x.left, pv = -n(S.goals[i][2]), fv = n(S.goals[i][1]);
+    const gg = Math.pow(1 + r, nn);
+    const pmt = r === 0 ? -(pv + fv) / nn : -(pv * gg + fv) * r / (gg - 1);
+    x.per = Math.max(0, -pmt);
+  });
+  O.goalsTarget = S.goals.reduce((s, x) => s + n(x[1]), 0);
+  O.goalsSaved = S.goals.reduce((s, x) => s + n(x[2]), 0);
+  O.goalsPer = O.goals.reduce((s, x) => s + n(x.per), 0);
+
+  // Debt payoff
+  const debts = S.debts.map(([name, bal, apr, min]) => ({ name, bal: n(bal), rate: n(apr) / 12, apr: n(apr), min: n(min) }));
+  O.debtRows = debts.map(d => {
+    if (d.bal <= 0) return { months: "", interest: "" };
+    const m = nperLoan(d.rate, d.min, d.bal);
+    return isNaN(m) ? { months: "Never", interest: "Never" } : { months: m, interest: d.min * m - d.bal };
+  });
+  O.debtBal = debts.reduce((s, d) => s + d.bal, 0);
+  O.debtApr = O.debtBal === 0 ? 0 : debts.reduce((s, d) => s + d.bal * d.apr, 0) / O.debtBal;
+  O.debtMin = debts.reduce((s, d) => s + d.min, 0);
+  const never = O.debtRows.some(r => r.months === "Never");
+  O.minMonths = never ? "Never" : Math.max(0, ...O.debtRows.map(r => n(r.months)));
+  O.minInterest = never ? "Never" : O.debtRows.reduce((s, r) => s + n(r.interest), 0);
+  O.debtBudget = O.debtMin + n(S.extra);
+  O.snow = simulateDebts(debts, O.debtBudget, rankSnowball(debts));
+  O.aval = simulateDebts(debts, O.debtBudget, rankAvalanche(debts));
+  // Card minimum-payment trap
+  {
+    let b = n(S.cardBal), it = 0, m = 0;
+    const r = S.cardApr / 12;
+    for (let i = 1; i <= 720; i++) {
+      const intr = b * r, pay = Math.min(b + intr, Math.max(S.cardFloor, intr + b * S.cardMinPct));
+      b = b + intr - pay; it += intr; if (b > 0.01) m++;
+    }
+    O.cardMonths = n(S.cardBal) <= 0 ? 0 : (b > 0.01 ? "60+ yrs" : m + 1);
+    O.cardInterest = it;
+    const f = nperLoan(r, S.cardFixed, n(S.cardBal));
+    O.cardFixedMonths = isNaN(f) ? "Never" : f;
+    O.cardFixedInterest = isNaN(f) ? "Never" : S.cardFixed * f - n(S.cardBal);
+  }
+
+  // Big purchases — car
+  O.carLoan = S.carPrice * (1 - S.carDown);
+  O.carPmt = S.carTerm === 0 ? 0 : pmtPos(S.carApr / 12, S.carTerm, O.carLoan);
+  O.carInterest = O.carPmt * S.carTerm - O.carLoan;
+  O.carTotal = O.carPmt + S.carIns + S.carGas + S.carMaint / 12;
+  O.carShare = O.grossM === 0 ? 0 : O.carTotal / O.grossM;
+  O.carMax = S.carDown >= 1 ? 0 : pvPos(S.carApr / 12, S.carTerm, Math.max(0, O.grossM * 0.1 - S.carIns - S.carGas - S.carMaint / 12)) / (1 - S.carDown);
+  O.carTerms = [48, 60, 72, 84].map(t => { const p = pmtPos(S.carApr / 12, t, O.carLoan); return { t, p, i: p * t - O.carLoan }; });
+  O.carTerms.forEach(x => x.extra = x.i - O.carTerms[0].i);
+  // house
+  O.otherDebt = n(S.needs[6][1]) + n(S.needs[9][1]);
+  O.homeLoan = S.homePrice * (1 - S.homeDown);
+  O.pi = S.homeTerm === 0 ? 0 : pmtPos(S.homeRate / 12, S.homeTerm * 12, O.homeLoan);
+  O.homeTax = S.homePrice * S.propTax / 12;
+  O.homeInsM = S.homeIns / 12;
+  O.pmiM = S.homeDown < 0.2 ? O.homeLoan * S.pmi / 12 : 0;
+  O.piti = O.pi + O.homeTax + O.homeInsM + O.pmiM + S.hoa;
+  O.frontRatio = O.grossM === 0 ? 0 : O.piti / O.grossM;
+  O.backRatio = O.grossM === 0 ? 0 : (O.piti + O.otherDebt) / O.grossM;
+  O.cashClose = S.homePrice * (S.homeDown + S.closing);
+  O.homeInterest = O.pi * S.homeTerm * 12 - O.homeLoan;
+  const perDollar = (1 - S.homeDown) * (S.homeTerm === 0 ? 0 : pmtPos(S.homeRate / 12, S.homeTerm * 12, 1)) + S.propTax / 12 + (S.homeDown < 0.2 ? (1 - S.homeDown) * S.pmi / 12 : 0);
+  O.homeMax = Math.max(0, (Math.min(0.28 * O.grossM, 0.36 * O.grossM - O.otherDebt) - S.homeIns / 12 - S.hoa) / perDollar);
+  O.fastMonths = O.homeLoan === 0 ? 0 : nperLoan(S.homeRate / 12, O.pi + S.extraPrin, O.homeLoan);
+  O.yearsSaved = S.homeTerm - O.fastMonths / 12;
+  O.interestSaved = O.homeInterest - ((O.pi + S.extraPrin) * O.fastMonths - O.homeLoan);
+
+  // The 1M Number
+  O.m1Nominal = fvPos(mRate(S.ret), S.m1Years * 12, S.m1Monthly, S.m1Initial);
+  O.m1Contrib = S.m1Monthly * 12 * S.m1Years;
+  O.m1InflMult = Math.pow(1 + S.infl, S.m1Years);
+  O.m1Deflated = O.m1Nominal / O.m1InflMult;
+  O.m1Value = fvPos(mRate(O.real), S.m1Years * 12, S.m1Monthly, S.m1Initial);
+  O.m1Wait = [20, 25, 30, 35, 40].map(a => {
+    const y = 65 - a, v = fvPos(mRate(O.real), y * 12, S.m1Monthly, S.m1Initial), c = S.m1Monthly * 12 * y;
+    return { age: a, years: y, value: v, contrib: c, growth: v - c };
+  });
+  O.m1Wait.forEach(x => x.cost = O.m1Wait[0].value - x.value);
+
+  // Time value of money
+  const tvRows = [
+    ["Your turn", S.tvYour[0], S.tvYour[1], S.tvYour[2] == null ? O.real : S.tvYour[2], S.tvYour[3]],
+    ["Start at 20 (Alex)", S.tvStart[0], S.m1Monthly, O.real, S.tvYears[0]],
+    ["Start at 35", S.tvStart[1], S.m1Monthly, O.real, S.tvYears[1]],
+    ["One Roth max at 20, never add again", S.tvStart[2], 0, O.real, S.tvYears[2]],
+    [`Double it`, S.tvStart[3], 2 * S.m1Monthly, O.real, S.tvYears[3]],
+    [`Same amount if markets repeat 1980-2025`, S.tvStart[4], S.m1Monthly, O.strongReal, S.tvYears[4]],
+    [`Same amount in a savings account`, S.tvStart[5], S.m1Monthly, realOf(S.hys, S.infl), S.tvYears[5]]
+  ];
+  O.tv = tvRows.map(([label, start, monthly, rate, yrs]) => {
+    const v = fvPos(mRate(rate), yrs * 12, monthly, start), put = start + monthly * 12 * yrs;
+    return { label, start, monthly, rate, yrs, value: v, put, growth: v - put };
+  });
+  O.tvAges = [20, 25, 30, 35, 40, 45, 50, 55, 60, 65];
+  const r1 = O.tv[1], r2 = O.tv[2];
+  O.tvK = O.tvAges.map(a => fvPos(mRate(r1.rate), Math.max(0, a - (65 - r1.yrs)) * 12, r1.monthly, r1.start));
+  O.tvL = O.tvAges.map(a => fvPos(mRate(r2.rate), Math.max(0, a - (65 - r2.yrs)) * 12, r2.monthly, r2.start));
+
+  // 401K + Match (example: age 20 to 65)
+  O.kYou = g * S.k401 / 12; O.kEmp = g * S.match / 12; O.kTot = O.kYou + O.kEmp;
+  O.kInstant = S.k401 === 0 ? 0 : S.match / S.k401;
+  O.kTable = [];
+  {
+    let you = 0, emp = 0, bal = 0;
+    O.kTable.push({ age: 20, you: 0, emp: 0, growth: 0, bal: 0, salary: g });
+    for (let a = 21; a <= 65; a++) {
+      const sal = g * Math.pow(1 + S.raise, a - 21);
+      you += sal * S.k401; emp += sal * S.match;
+      bal = bal * (1 + O.real) + fvPos(mRate(O.real), 12, sal * (S.k401 + S.match) / 12, 0);
+      O.kTable.push({ age: a, you, emp, growth: bal - you - emp, bal, salary: sal });
+    }
+  }
+  const kEnd = O.kTable[O.kTable.length - 1].bal;
+  O.kWith = kEnd;
+  O.kWithout = (S.k401 + S.match) === 0 ? 0 : kEnd * S.k401 / (S.k401 + S.match);
+  O.kMatchWorth = O.kWith - O.kWithout;
+  O.kRoth = O.m1Value;
+  O.kAll = O.kWith + O.kRoth;
+
+  // Fee drag
+  O.fdPut = S.fdStart + S.fdMonthly * 12 * O.years;
+  O.fd = S.fdOpts.map(([label, fee]) => {
+    const r = (1 + S.ret - fee) / (1 + S.infl) - 1;
+    return { label, fee, r, value: fvPos(mRate(r), O.years * 12, S.fdMonthly, S.fdStart) };
+  });
+  O.fd.forEach(x => { x.lost = O.fd[0].value - x.value; x.lostPct = O.fd[0].value === 0 ? 0 : x.lost / O.fd[0].value; });
+
+  // Retirement number
+  O.rnFuture = S.target * Math.pow(1 + S.infl, O.years);
+  O.rnIncome = S.target * S.swr;
+  O.rnSavedGrows = S.saved * Math.pow(1 + O.real, O.years);
+  O.rnStill = Math.max(0, S.target - O.rnSavedGrows);
+  O.rnFactor = O.years === 0 ? 0 : fvPos(mRate(O.real), O.years * 12, 1, 0);
+  O.rnNeed = O.rnStill === 0 ? 0 : (O.rnFactor === 0 ? O.rnStill : O.rnStill / O.rnFactor);
+  O.rnDay = O.rnNeed / 30.44;
+  const planM = [O.kYou, O.kEmp, S.m1Monthly];
+  O.rnPlan = planM.map(m => ({ m, v: fvPos(mRate(O.real), O.years * 12, m, 0) }));
+  O.rnPlan.push({ m: null, v: O.rnSavedGrows });
+  O.rnPlan.forEach(x => x.pct = S.target === 0 ? 0 : x.v / S.target);
+  O.rnPlanM = planM.reduce((a, b) => a + b, 0);
+  O.rnPlanV = O.rnPlan.reduce((s, x) => s + x.v, 0);
+  O.rnPlanPct = S.target === 0 ? 0 : O.rnPlanV / S.target;
+  O.rnStress = [S.stress1, S.stress2, S.ret, S.strong].map(r => {
+    const rr = realOf(r, S.infl);
+    const need = O.years === 0 ? 0 : Math.max(0, S.target - S.saved * Math.pow(1 + rr, O.years)) / fvPos(mRate(rr), O.years * 12, 1, 0);
+    const gives = fvPos(mRate(rr), O.years * 12, O.rnPlanM, 0) + S.saved * Math.pow(1 + rr, O.years);
+    return { r, rr, need, gives };
+  });
+
+  // Net worth (any number of years; index 0 = oldest)
+  const Y = S.nwYears.length, idx = [...Array(Y).keys()];
+  const groups = ["cash", "taxable", "retire", "property", "liab"];
+  O.nw = { filled: idx.map(y => groups.some(gk => S.nw[gk].some(r => r[1][y] != null && r[1][y] !== ""))) };
+  groups.forEach(gk => { O.nw[gk] = idx.map(y => S.nw[gk].reduce((s, r) => s + n(r[1][y]), 0)); });
+  O.nw.assets = idx.map(y => O.nw.cash[y] + O.nw.taxable[y] + O.nw.retire[y] + O.nw.property[y]);
+  O.nw.net = idx.map(y => O.nw.assets[y] - O.nw.liab[y]);
+  O.nw.liquid = idx.map(y => O.nw.cash[y] + O.nw.taxable[y]);
+  O.nw.ratio = idx.map(y => O.nw.assets[y] === 0 ? "" : O.nw.liab[y] / O.nw.assets[y]);
+  O.nw.change = idx.map(y => y === 0 || !O.nw.filled[y] || !O.nw.filled[y - 1] ? "" : O.nw.net[y] - O.nw.net[y - 1]);
+  const lastFilled = idx.filter(y => O.nw.filled[y]);
+  O.nw.latest = lastFilled.length ? lastFilled[lastFilled.length - 1] : -1;
+
+  // Start-here highlights
+  O.oneAt20 = Math.pow(1 + O.real, 45);
+  O.oneAt30 = Math.pow(1 + O.real, 35);
+  return O;
+}
+
+if (typeof module !== "undefined") module.exports = { DEFAULTS, compute, fvPos, pmtPos };
+
+</script>
+<script>
+/* Financial Freedom Workbook — interface. Builds every tab, wires inputs to compute(), draws charts. */
+(function () {
+  const STORE = "ffw-v3.3";
+  const clone = o => JSON.parse(JSON.stringify(o));
+  function load() {
+    try { const s = JSON.parse(localStorage.getItem(STORE)); if (s && s._v === 1) return Object.assign(clone(DEFAULTS), s); } catch (e) {}
+    return clone(DEFAULTS);
+  }
+  let S = load(), O = compute(S);
+  let saveTimer = null;
+  function save() { clearTimeout(saveTimer); saveTimer = setTimeout(() => { try { localStorage.setItem(STORE, JSON.stringify(Object.assign({ _v: 1 }, S))); } catch (e) {} }, 300); }
+
+  /* ---------- formatting ---------- */
+  const isNum = v => typeof v === "number" && isFinite(v);
+  const money = (v, d = 0) => !isNum(v) ? (v ?? "") : (v < 0 ? "-$" : "$") + Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+  const F = {
+    cur: v => money(v), cur2: v => money(v, 2),
+    pct: v => !isNum(v) ? (v ?? "") : (v * 100).toFixed(1) + "%",
+    pct0: v => !isNum(v) ? (v ?? "") : Math.round(v * 100) + "%",
+    pct2: v => !isNum(v) ? (v ?? "") : (v * 100).toFixed(2) + "%",
+    int: v => !isNum(v) ? (v ?? "") : Math.round(v).toLocaleString("en-US"),
+    n1: v => !isNum(v) ? (v ?? "") : v.toFixed(1),
+    date: v => v instanceof Date ? v.toLocaleDateString("en-US", { month: "short", year: "numeric" }) : (v ?? ""),
+    x: v => v
+  };
+  const short = v => Math.abs(v) >= 1e6 ? "$" + (v / 1e6).toFixed(1) + "M" : Math.abs(v) >= 1e3 ? "$" + Math.round(v / 1e3) + "K" : "$" + Math.round(v);
+
+  /* ---------- tiny DOM helpers ---------- */
+  let updaters = [];
+  function h(tag, attrs, ...kids) {
+    const e = document.createElement(tag);
+    if (attrs) for (const k in attrs) {
+      if (k === "class") e.className = attrs[k];
+      else if (k === "html") e.innerHTML = attrs[k];
+      else if (k.startsWith("on")) e.addEventListener(k.slice(2), attrs[k]);
+      else e.setAttribute(k, attrs[k]);
+    }
+    for (const kid of kids.flat()) if (kid != null) e.append(kid.nodeType ? kid : document.createTextNode(kid));
+    return e;
+  }
+  // live text
+  function dyn(fn, tag = "span", cls) { const e = h(tag, cls ? { class: cls } : null); updaters.push(() => { e.textContent = fn(); }); return e; }
+  // live output cell
+  function out(fn, fmt = "cur", kind = "", opts = {}) {
+    const e = h("div", { class: "val " + kind });
+    updaters.push(() => {
+      const v = fn(); e.textContent = F[fmt](v);
+      e.classList.toggle("neg", !!(opts.neg || (opts.negIfBelow0 && isNum(v) && v < 0)));
+    });
+    return e;
+  }
+  // path helpers into S
+  const getP = p => (Array.isArray(p) ? p : [p]).reduce((o, k) => o == null ? o : o[k], S);
+  function setP(p, v) { p = Array.isArray(p) ? p : [p]; let o = S; for (let i = 0; i < p.length - 1; i++) o = o[p[i]]; o[p[p.length - 1]] = v; }
+  function showVal(v, kind) {
+    if (v == null || v === "") return "";
+    if (kind === "pct") return String(+(v * 100).toFixed(3));
+    if (kind === "txt" || kind === "date") return v;
+    if (kind === "cur") return v.toLocaleString("en-US", { maximumFractionDigits: 2 });
+    return String(v);
+  }
+  // editable input (yellow)
+  function inp(path, kind = "cur", opts = {}) {
+    const wrap = h("label", { class: "inp" + (kind === "txt" ? " txt" : "") });
+    if (kind === "cur") wrap.append(h("span", null, "$"));
+    const type = kind === "date" ? "date" : "text";
+    const i = h("input", { type, inputmode: kind === "txt" || kind === "date" ? "text" : "decimal", "aria-label": opts.label || String(path) });
+    if (opts.placeholder) i.placeholder = opts.placeholder;
+    i.value = showVal(opts.linked && getP(path) == null ? opts.linked() : getP(path), kind);
+    wrap.append(i);
+    if (kind === "pct") wrap.append(h("span", null, "%"));
+    if (opts.suffix) wrap.append(h("span", null, opts.suffix));
+    i.addEventListener("input", () => {
+      let v;
+      if (kind === "txt" || kind === "date") v = i.value;
+      else {
+        const raw = i.value.replace(/[$,%\s]/g, "");
+        if (raw === "" || raw === "-" || raw === ".") v = opts.allowBlank ? null : 0;
+        else { v = parseFloat(raw); if (!isFinite(v)) return; if (kind === "pct") v = v / 100; }
+        if (opts.min != null && v != null && v < opts.min) v = opts.min;
+      }
+      setP(path, v); recalc();
+    });
+    i.addEventListener("blur", () => { if (kind === "cur" && getP(path) != null) i.value = showVal(getP(path), kind); });
+    if (opts.linked) updaters.push(() => { if (getP(path) == null && document.activeElement !== i) i.value = showVal(opts.linked(), kind); });
+    inputsRefresh.push(() => { if (document.activeElement !== i) i.value = showVal(opts.linked && getP(path) == null ? opts.linked() : getP(path), kind); });
+    return wrap;
+  }
+  let inputsRefresh = [];
+  function row(label, control, note, opts = {}) {
+    const lab = typeof label === "function" ? dyn(label, "div", "lab" + (opts.b ? " b" : "")) : h("div", { class: "lab" + (opts.b ? " b" : "") }, label);
+    const nt = typeof note === "function" ? dyn(note, "div", "note" + (opts.strong ? " strong" : "")) : h("div", { class: "note" + (opts.strong ? " strong" : "") }, note || "");
+    return h("div", { class: "row" }, lab, control || h("div"), nt);
+  }
+  const card = (title, ...kids) => h("div", { class: "card" }, title ? (typeof title === "function" ? dyn(title, "h2") : h("h2", null, title)) : null, h("div", { class: "body" }, ...kids));
+  const notes = (...ps) => h("div", { class: "notes" }, h("b", null, "Notes & assumptions"), ...ps.map(p => typeof p === "function" ? dyn(p, "p") : h("p", null, p)));
+  const callout = (fn, cls = "") => dyn(fn, "div", "callout " + cls);
+  const para = fn => typeof fn === "function" ? dyn(fn, "p", "para") : h("p", { class: "para" }, fn);
+  const link = (fn, fmt = "cur") => out(fn, fmt, "link");
+  const goto = (id, text) => h("a", { href: "#" + id, onclick: e => { e.preventDefault(); show(id); } }, text);
+  function table(headers, rows, cls = "") {
+    return h("div", { class: "scroll" }, h("table", { class: "g " + cls }, h("thead", null, h("tr", null, headers.map(x => h("th", null, typeof x === "function" ? dyn(x) : x)))),
+      h("tbody", null, rows.map(r => { const tr = h("tr", r.cls ? { class: r.cls } : null); (r.cells || r).forEach(c => tr.append(h("td", null, c))); return tr; }))));
+  }
+  const badge = (fn) => { const e = h("span", { class: "badge" }); updaters.push(() => { const [t, good] = fn(); e.textContent = t; e.className = "badge " + (good ? "good" : "bad"); }); return e; };
+
+  /* ---------- charts ---------- */
+  const charts = [];
+  const NAVY = "#1A2233", GOLD = "#CFB991", GREEN = "#6A9955", GREY = "#9AA3B2";
+  function chart(builder) {
+    const box = h("div", { class: "chartbox" }), cv = h("canvas");
+    box.append(cv);
+    charts.push({ cv, builder, inst: null });
+    return box;
+  }
+  function drawCharts() {
+    if (typeof Chart === "undefined") return;
+    charts.forEach(c => {
+      if (!c.cv.offsetParent) return;                      // only visible tab
+      const cfg = c.builder();
+      if (!c.inst) { c.inst = new Chart(c.cv, cfg); return; }
+      c.inst.data.labels = cfg.data.labels;
+      cfg.data.datasets.forEach((d, i) => { Object.assign(c.inst.data.datasets[i], d); });
+      c.inst.update("none");
+    });
+  }
+  const moneyAxis = () => ({ ticks: { callback: v => short(v) }, grid: { color: "#EEE8DD" } });
+  const tip = { callbacks: { label: c => (c.dataset.label ? c.dataset.label + ": " : "") + money(c.parsed.y ?? c.parsed.x ?? c.parsed) } };
+
+  /* ---------- recalc ---------- */
+  function recalc() { O = compute(S); updaters.forEach(f => f()); nwUpd.forEach(f => f()); drawCharts(); save(); }
+  let nwUpd = [], renderNW = () => {};
+
+  const AY = () => goto("about", "About You");
+
+  /* =================================================== TABS */
+  const TABS = [];
+  function tab(id, nav, group, build) { TABS.push({ id, nav, group, build }); }
+
+  /* ---------- START HERE ---------- */
+  tab("start", "Start here", "Start", () => {
+    const tiles = [
+      ["about", "About You", () => "Your age, pay and savings, plus the market and tax assumptions every tab uses."],
+      ["paycheck", "Paycheck", () => `What a ${money(S.salary)} salary actually puts in your bank account, and how the 401K cuts your taxes.`],
+      ["budget", "Budget", () => "Where that money goes. The 50/30/20 rule, with real numbers."],
+      ["goals", "Goals & Emergency Fund", () => "Your safety net first, then a monthly number for every goal."],
+      ["debt", "Debt Payoff", () => "Snowball or avalanche? Which debt to kill first, and the month you're debt-free."],
+      ["big", "Big Purchases", () => "What a car and a house really cost, and the most you can afford."],
+      ["m1", "The $1M Number", () => `${money(S.m1Monthly)}/month from age 20 becomes about ${money(Math.round(O.m1Value / 1000) * 1000)} in today's dollars.`],
+      ["tvm", "Time Value of Money", () => "Side-by-side scenarios. Watch time do the work."],
+      ["k401", "401K + Match", () => "Your employer's match is free money. Here's what it's worth."],
+      ["fees", "Fee Drag", () => `Why a 1% advisor fee can quietly cost you ${F.pct0(O.fd[3].lostPct)} of everything you'd have.`],
+      ["retire", "Retirement Number", () => "How much is enough, and are you on track? Works at any age."],
+      ["networth", "Net Worth", () => "What you own minus what you owe. Track it once a year."]
+    ];
+    return [
+      h("div", { class: "hero" },
+        h("h1", null, "Financial Freedom ", h("span", null, "Workbook")),
+        h("p", null, "Money tools for every stage of life  ·  Mike Iem"),
+        dyn(() => `Time does the work, not your paycheck. A dollar invested at 20 grows to about ${money(O.oneAt20)} of today's buying power by 65. Wait until 30 and it's only ${money(O.oneAt30)}. Whatever your age, the best day to start is today.`, "div", "big")),
+      card("Start here: put your numbers on About You, then explore",
+        h("p", { class: "para" }, "Every ", h("b", null, "yellow box"), " is yours to change, and everything else updates instantly. Your entries are saved in this browser only. Nothing is sent anywhere."),
+        h("div", { class: "callout gold" }, "Prefer not to type your numbers into a web page? ", h("a", { href: "Financial_Freedom_Workbook.xlsx", download: "" }, "Download the Excel spreadsheet"), " instead. It has every tool on this site and keeps everything on your own computer. (This page never sends your numbers anywhere either. They stay in your browser.)"),
+        h("p", { class: "small" }, "Want a backup, or to move your numbers to another computer? Save them to a file and load them back any time."),
+        backupButtons(),
+        h("div", { class: "cards" }, tiles.map(([id, t, d]) => h("a", { class: "tile", href: "#" + id, onclick: e => { e.preventDefault(); show(id); } }, h("b", null, t), dyn(d))))),
+      card("How to read every number",
+        h("div", { class: "legend" },
+          h("span", null, h("i", { style: "background:var(--in)" }), "Yellow: an input. Change it."),
+          h("span", null, h("i", { style: "background:var(--key)" }), "Green: the answer."),
+          h("span", null, h("i", { style: "background:#fff;border-color:var(--green)" }), h("b", { style: "color:var(--green)" }, "Green text"), ": pulled from another tab.")),
+        para("\"Today's dollars\" means what the money would buy if you had it today. Every big number here is in today's dollars, so it means something to you.")),
+      notes(() => `Returns use ${F.pct(S.ret)}/yr, the long-run S&P 500 average since 1928 with dividends reinvested (NYU Stern, Damodaran), minus ${F.pct(S.infl)}/yr inflation (CPI-U 1980-2025, BLS) = a ${F.pct(O.real)} real return. The stronger 1980-2025 compound return (${F.pct(S.strong)}) appears only as an upside in the stress tests.`,
+        "Taxes use 2026 federal rules for a single filer (IRS) and Indiana state + county rates by default. Change them on About You.",
+        "This is an educational model, not personalized financial advice. Mike is not a licensed financial advisor. For personalized guidance, work with a CFP.",
+        "Past performance does not guarantee future results. The Retirement Number tab shows what happens if returns come in lower.")
+    ];
+  });
+
+  /* ---------- ABOUT YOU ---------- */
+  tab("about", "About You", "Start", () => [
+    card("You",
+      row("Your name", inp("name", "txt", { placeholder: "Your name" })),
+      row("Current age", inp("age", "int"), "Use your real age"),
+      row("Planned retirement age", inp("retAge", "int"), "Try retiring earlier or later"),
+      row("Years until retirement", out(() => O.years, "int", "out"), "Every retirement tab uses this", { b: true }),
+      row("Gross annual salary", inp("salary"), "Example salary. Use yours"),
+      row("Your 401K contribution", inp("k401", "pct"), "6% is the usual amount needed for the full match"),
+      row("Employer 401K match", inp("match", "pct"), "Dollar-for-dollar up to 6% is one common design. Check your plan"),
+      row("Already saved for retirement (all accounts)", inp("saved"), "401K + IRA + invested HSA, at today's balance")),
+    card("The market",
+      row("Stock market return: long-run S&P 500 average", inp("ret", "pct"), "About 10%/yr compounded since 1928, dividends reinvested (NYU Stern, Damodaran). The conservative planning rate"),
+      row("Inflation", inp("infl", "pct"), "CPI-U 1980-2025 average (BLS). Higher than the ~3% long-run average, which keeps the plan conservative"),
+      row("REAL RETURN: S&P average minus inflation", out(() => O.real, "pct2", "key"), "◄ the one growth rate every tab uses: (1 + return) / (1 + inflation) - 1", { b: true, strong: true }),
+      row("Strong-market case: 1980-2025 compound return", inp("strong", "pct"), "Upside case only, never the plan. 12.1% compound (13.4% is the simple average)"),
+      row("Strong-market real return", out(() => O.strongReal, "pct2", "out")),
+      row("High-yield savings account rate", inp("hys", "pct"), "Used for the emergency fund and short-term goals")),
+    card("Taxes: 2026 rules, single filer",
+      row("Federal standard deduction", inp("stdDed"), "IRS, tax year 2026"),
+      row("State income tax rate", inp("stateRate", "pct"), "Indiana 2026 flat rate. WA, TX, FL, TN, NV: 0%"),
+      row("County / local income tax rate", inp("countyRate", "pct"), "Marion County (Indianapolis). Indiana counties run ~0.5%-3%"),
+      row("State personal exemption", inp("exemption"), "Indiana: $1,000 per person"),
+      row("Social Security tax rate", inp("ssRate", "pct"), "6.2% employee share"),
+      row("Social Security wage cap", inp("ssCap"), "2026 taxable maximum (SSA)"),
+      row("Medicare tax rate", inp("medRate", "pct"), "No wage cap (extra 0.9% above $200K not modeled)")),
+    card("2026 federal tax brackets: single filer (IRS)",
+      table(["Tax rate", "On taxable income over", "Rate step (for the math)"],
+        S.br_rate.map((_, i) => [inp(["br_rate", i], "pct"), inp(["br_over", i]), out(() => O.step[i], "pct0")])),
+      para("Each dollar is taxed at the rate of the bracket it falls in. That's why a raise never lowers your take-home pay.")),
+    card("2026 contribution limits (IRS)",
+      row("401K employee limit", inp("lim401"), "Employer match does not count against it"),
+      row("401K limit, age 50+ (with catch-up)", inp("lim401_50"), "Age 60-63: $35,750"),
+      row("IRA / Roth IRA limit", inp("limIRA"), "$8,600 if 50+")),
+    notes("Tax figures: IRS 2026 inflation adjustments; Social Security 2026 wage base $184,500 (SSA); Indiana 2.95% state rate for 2026 (Indiana DOR).",
+      "This is an educational model for a single filer with no dependents. Married couples, dependents, credits and other income change the answer. Not tax or investment advice.")
+  ]);
+
+  /* ---------- PAYCHECK ---------- */
+  tab("paycheck", "Paycheck", "Earn & spend", () => {
+    const item = (name, key, note) => ({ cells: [name, out(() => O.lines[key], "cur", "", { negIfBelow0: true }), out(() => O.lines[key] / 12, "cur", "", { negIfBelow0: true }), typeof note === "function" ? dyn(note) : note] });
+    return [
+      card("Inputs",
+        row("Gross annual salary", link(() => S.salary), h("span", null, "Set on ", AY())),
+        row("401K contribution %", link(() => S.k401, "pct"), h("span", null, "Set on ", AY())),
+        row("Health insurance premium (per year)", inp("health"), "Your share of the employer plan. Pre-tax"),
+        row("Dental + vision (per year)", inp("dental"), "Pre-tax")),
+      card("Where it goes",
+        table(["Item", "Annual", "Monthly", "What it is"], [
+          item("Gross salary", "gross", "What the offer letter says"),
+          item("401K contribution", "k401", "Still YOUR money, and it comes out BEFORE tax"),
+          item("Health insurance", "health", "Pre-tax (Section 125 plan)"),
+          item("Dental + vision", "dental", "Pre-tax"),
+          item("Federal income tax", "fed", () => `Top bracket ${F.pct0(O.topRate)}, but only ${F.pct(O.effFed)} of your salary overall`),
+          item("State income tax", "state", () => `State rate ${F.pct2(S.stateRate)}`),
+          item("County income tax", "county", () => `County rate ${F.pct2(S.countyRate)}`),
+          item("Social Security", "ss", "6.2%: funds your future benefit"),
+          item("Medicare", "med", "1.45%: health coverage at 65"),
+          { cls: "tot", cells: ["NET TAKE-HOME", out(() => O.netAnnual, "cur", "key"), out(() => O.netMonthly, "cur", "key"), "◄ the monthly number feeds the Budget tab"] }
+        ]),
+        row("Net per bi-weekly paycheck", out(() => O.biweekly, "cur", "out"), "26 paychecks a year, not 24: two months a year you get three"),
+        row("Share of salary that never reaches checking", out(() => O.lostShare, "pct", "", { neg: true }), "Taxes, insurance and your 401K. Plan for it")),
+      card("How your income tax is figured",
+        row("Gross salary", out(() => S.salary)),
+        row("minus 401K and pre-tax insurance", out(() => -(S.salary * S.k401 + S.health + S.dental), "cur", "", { neg: true }), "◄ why the 401K lowers your tax bill"),
+        row("minus standard deduction", out(() => -S.stdDed, "cur", "", { neg: true })),
+        row("Federal taxable income", out(() => O.taxable, "cur", "out"), "", { b: true }),
+        row("Federal income tax (bracket by bracket)", out(() => O.fedTax, "cur", "out"), "Each slice of income taxed at its own bracket's rate", { b: true }),
+        row("Your top (marginal) bracket", out(() => O.topRate, "pct0")),
+        row("Effective federal rate (share of gross)", out(() => O.effFed, "pct")),
+        row("State & county taxable income", out(() => O.stTaxable))),
+      card("The 401K tax break",
+        row("Your 401K contribution this year", out(() => S.salary * S.k401)),
+        row("Income tax it saves you this year", out(() => O.taxSaved, "cur", "out"), "Top federal bracket + state + county", { b: true }),
+        row("What $1 into your 401K really costs your take-home", out(() => O.dollarCost, "cur2", "key big"), "◄ the government chips in the rest. Plus your employer's match.", { b: true, strong: true })),
+      notes("Single filer, standard deduction, no dependents or credits. Health, dental and vision premiums are assumed pre-tax (Section 125), so they also skip Social Security and Medicare. 401K contributions skip income tax but not Social Security or Medicare.",
+        "Your real paycheck also depends on your W-4 withholding elections.")
+    ];
+  });
+
+  /* ---------- BUDGET ---------- */
+  tab("budget", "Budget", "Earn & spend", () => {
+    const group = (key, title, target, totFn, pctFn, extraNotes = []) => card(title,
+      table(["Category", "Monthly", ""], [
+        ...S[key].map((it, i) => [inp([key, i, 0], "txt"), inp([key, i, 1]), extraNotes[i] ? dyn(extraNotes[i], "span", "small") : ""]),
+        { cls: "tot", cells: [title.split(" ")[0] + " TOTAL", out(totFn, "cur", "out"), dyn(() => `${F.pct(pctFn())} of take-home (target ${target})`)] }
+      ]));
+    return [
+      card(null, row("Monthly take-home (from Paycheck tab)", link(() => O.netMonthly), h("span", null, "From ", goto("paycheck", "Paycheck")), { b: true })),
+      h("div", { class: "two" },
+        h("div", null,
+          group("needs", "NEEDS (target 50%)", "50%", () => O.needsT, () => O.needsP),
+          group("wants", "WANTS (target 30%)", "30%", () => O.wantsT, () => O.wantsP),
+          group("saves", "SAVE + INVEST (target 20%: the one that is not optional)", "20%", () => O.savesT, () => O.savesP, [
+            () => `Target: 3-6 months of needs (${money(3 * O.needsT)}-${money(6 * O.needsT)}). See Goals`,
+            () => n(S.saves[1][1]) * 12 >= S.limIRA ? `At the ${money(S.limIRA)}/yr IRA max. ${money(S.m1Monthly)}/mo is the floor` : `${money(n(S.saves[1][1]) * 12)}/yr of the ${money(S.limIRA)} IRA max`,
+            () => ""])),
+        h("div", null,
+          card("Where every dollar goes", chart(() => ({
+            type: "doughnut",
+            data: { labels: ["Needs", "Wants", "Save + Invest", "Unassigned"], datasets: [{ data: [O.needsT, O.wantsT, O.savesT, Math.max(0, O.leftover)], backgroundColor: [NAVY, GOLD, GREEN, "#D9D9D9"], borderWidth: 2 }] },
+            options: { maintainAspectRatio: false, cutout: "58%", plugins: { legend: { position: "bottom" }, tooltip: { callbacks: { label: c => c.label + ": " + money(c.parsed) } } } }
+          }))),
+          card("Does it balance?",
+            row("Total assigned", out(() => O.assigned)),
+            row("Left over / (short)", out(() => O.leftover, "cur", "out", { negIfBelow0: true }), () => O.leftover > 0.5 ? (n(S.saves[1][1]) * 12 >= S.limIRA ? "Unassigned dollars. Roth is maxed: send it to the emergency fund or raise your 401K %." : "Unassigned dollars. Give them a job: the Roth IRA.") : O.leftover < -0.5 ? "Short! Trim Wants first. Never the Save line." : "Balanced. Every dollar has a job.", { b: true }),
+            row("Plus your 401K (already deducted)", out(() => O.k401M), "So your real savings rate is higher"),
+            row("RETIREMENT SAVINGS RATE", out(() => O.retRate, "pct", "key"), "Roth + your 401K + the match, as a share of gross pay. 15%+ is the usual target", { b: true })))),
+      card("The two purchases that wreck most budgets",
+        h("div", { class: "two" },
+          h("div", null, h("b", null, "The car"), h("ul", { class: "tips" }, h("li", null, "20% down, 4-year loan maximum"), h("li", null, "Total car costs under 10% of gross monthly pay"), h("li", null, "Buy used: a new car loses ~20% in year one")),
+            row("Your total car budget (10%)", out(() => O.carBudget, "cur", "out")), row("Your car costs now", out(() => O.carNow), () => O.carNow <= O.carBudget ? "Within budget" : "Over budget")),
+          h("div", null, h("b", null, "The house"), h("ul", { class: "tips" }, h("li", null, "20% down avoids PMI"), h("li", null, "Housing under 28% of gross monthly pay"), h("li", null, "3-6 months of expenses saved BEFORE you close")),
+            row("Your mortgage ceiling (28%)", out(() => O.mortCeil, "cur", "out")), row("All debt payments ceiling (36%)", out(() => O.debtCeil, "cur", "out")))),
+        h("p", { class: "small" }, "Need a payoff plan? See ", goto("debt", "Debt Payoff"), ". Shopping for a car or house? See ", goto("big", "Big Purchases"), ".")),
+      notes("The 50/30/20 rule is a starting framework, not a law. Early in your career, or in a high-rent city, it may look more like 55/20/25. Protect the savings line and flex the rest.",
+        "Percentages are of take-home pay (after tax and 401K), the standard way the rule is applied.")
+    ];
+  });
+
+  /* ---------- GOALS ---------- */
+  tab("goals", "Goals & Emergency Fund", "Earn & spend", () => [
+    card("1. Your emergency fund (do this first)",
+      row("Monthly needs (from Budget)", link(() => O.efNeeds)),
+      row("Months of cushion you want", inp("efMonths", "int"), "3: steady job, no dependents. 6+: one income, kids, commission or gig pay"),
+      row("YOUR TARGET", out(() => O.efTarget, "cur", "key"), "", { b: true }),
+      row("Already saved", inp("efSaved")),
+      row("Monthly deposit", link(() => O.efDeposit), "From the Budget tab's emergency-fund line"),
+      row("Savings account rate", link(() => S.hys, "pct"), "Keep it in high-yield savings, not the stock market"),
+      row("% funded", out(() => O.efPct, "pct0", "out")),
+      row("Months until fully funded", out(() => O.efMonths, "n1", "out")),
+      row("Fully funded by", out(() => O.efDate, "date", "key"), "", { b: true })),
+    card("2. Your goals (sinking funds: save a little every month instead of borrowing later)",
+      table(["Goal", "Target", "Saved so far", "Target date", "Months left", "Save per month"], [
+        ...S.goals.map((g, i) => [inp(["goals", i, 0], "txt"), inp(["goals", i, 1], "cur", { allowBlank: true }), inp(["goals", i, 2], "cur", { allowBlank: true }), inp(["goals", i, 3], "date"),
+          out(() => O.goals[i].left, "int"), out(() => O.goals[i].per, "cur", "out")]),
+        { cls: "tot", cells: ["TOTAL", out(() => O.goalsTarget), out(() => O.goalsSaved), "", "", out(() => O.goalsPer, "cur", "key")] }
+      ]),
+      h("p", { class: "small" }, "Add these to the Save + Invest section of your Budget. A goal without a monthly number is just a wish.")),
+    card("3. The order to do it in (a common framework)",
+      h("ol", { class: "steps" },
+        h("li", null, "Starter emergency fund: $1,000-2,000, so a flat tire is not a credit-card bill."),
+        h("li", null, "Contribute enough to get the FULL 401K match. It's an instant 100% return."),
+        h("li", null, "Pay off high-interest debt: credit cards and anything above ~8%."),
+        h("li", null, "Finish the emergency fund: 3-6 months of needs."),
+        h("li", null, "Roth IRA, and an HSA if your health plan offers one."),
+        h("li", null, "Raise your 401K toward 15% of pay: add 1% with every raise."),
+        h("li", null, "Then the goals above, extra mortgage payments, and regular investing."))),
+    notes("Months left are counted from today, so the monthly amounts update as time passes. Interest on savings uses the high-yield rate from About You.",
+      "The order-of-operations list is a widely used general framework, not personalized advice.")
+  ]);
+
+  /* ---------- DEBT PAYOFF ---------- */
+  tab("debt", "Debt Payoff", "Earn & spend", () => [
+    card("Your debts",
+      table(["Debt", "Balance", "APR", "Minimum payment", "Months at minimum only", "Interest at minimum only"], [
+        ...S.debts.map((d, i) => [inp(["debts", i, 0], "txt"), inp(["debts", i, 1]), inp(["debts", i, 2], "pct"), inp(["debts", i, 3]),
+          out(() => O.debtRows[i].months, "int"), out(() => O.debtRows[i].interest)]),
+        { cls: "tot", cells: ["TOTAL", out(() => O.debtBal, "cur", "out"), out(() => O.debtApr, "pct2", "out"), out(() => O.debtMin, "cur", "out"), out(() => O.minMonths, "int", "out"), out(() => O.minInterest, "cur", "out")] }
+      ]),
+      h("p", { class: "small" }, "Average rate is weighted by balance. \"Never\" means the minimum doesn't even cover the interest."),
+      row("Extra payment each month, on top of minimums", inp("extra"), "The Budget sets aside $150/mo for extra payoff", { b: true }),
+      row("Total monthly debt budget", out(() => O.debtBudget, "cur", "out"), "Stays the same every month: when a debt is gone, its payment rolls to the next one")),
+    card("Compare the strategies",
+      table(["Strategy", "Pays off first", "Months to debt-free", "Debt-free by", "Total interest", "Saved vs. minimums"], [
+        ["Minimums only", "Nothing extra", out(() => O.minMonths, "int"), out(() => typeof O.minMonths === "number" ? addMonths(new Date(), O.minMonths) : "—", "date"), out(() => O.minInterest), "—"],
+        ["Snowball", "Smallest balance", out(() => O.snow.months, "int"), out(() => typeof O.snow.months === "number" ? addMonths(new Date(), O.snow.months) : "—", "date"), out(() => O.snow.interest), out(() => typeof O.minInterest === "number" ? O.minInterest - O.snow.interest : "Huge", "cur", "out")],
+        { cls: "hl", cells: ["Avalanche", "Highest interest rate", out(() => O.aval.months, "int"), out(() => typeof O.aval.months === "number" ? addMonths(new Date(), O.aval.months) : "—", "date"), out(() => O.aval.interest, "cur", "key"), out(() => typeof O.minInterest === "number" ? O.minInterest - O.aval.interest : "Huge", "cur", "out")] }
+      ]),
+      callout(() => (O.snow.interest - O.aval.interest >= 1 ? `Avalanche saves ${money(O.snow.interest - O.aval.interest)} more than snowball: the math winner. ` : "Here both strategies cost about the same. ") +
+        `Snowball wipes out your first debt in month ${O.snow.first} (avalanche: month ${O.aval.first}). If that early win keeps you going, it's worth it. Either one beats minimums by a mile.`),
+      chart(() => {
+        const end = Math.min(360, Math.max(12, (typeof O.snow.months === "number" ? O.snow.months : 120), (typeof O.aval.months === "number" ? O.aval.months : 120)) + 6);
+        const labels = Array.from({ length: end + 1 }, (_, i) => i);
+        return { type: "line", data: { labels, datasets: [
+          { label: "Snowball", data: O.snow.totals.slice(0, end + 1), borderColor: GOLD, backgroundColor: GOLD, borderWidth: 4, borderDash: [8, 5], pointRadius: 0, tension: 0, order: 2 },
+          { label: "Avalanche", data: O.aval.totals.slice(0, end + 1), borderColor: NAVY, backgroundColor: NAVY, borderWidth: 2, pointRadius: 0, tension: 0, order: 1 }] },
+          options: { maintainAspectRatio: false, interaction: { mode: "index", intersect: false }, scales: { y: moneyAxis(), x: { title: { display: true, text: "Months from today" }, ticks: { maxTicksLimit: 12 } } }, plugins: { title: { display: true, text: "Total owed, month by month" }, tooltip: tip } } };
+      })),
+    card("The month each debt disappears",
+      table(["Debt", "Snowball (month #)", "Avalanche (month #)"], S.debts.map((d, i) => [dyn(() => S.debts[i][0] || ""), out(() => O.snow.perPaid[i], "int"), out(() => O.aval.perPaid[i], "int")]))),
+    card("The minimum-payment trap (credit cards)",
+      row("Card balance", inp("cardBal"), "Separate from your debts above"),
+      row("Interest rate (APR)", inp("cardApr", "pct")),
+      row("Minimum = interest + this % of balance", inp("cardMinPct", "pct"), "A common card formula"),
+      row("Minimum payment floor", inp("cardFloor")),
+      row("Months paying only the minimum", out(() => O.cardMonths, "int", "key"), () => isNum(O.cardMonths) ? (O.cardMonths / 12).toFixed(1) + " years" : "", { b: true }),
+      row("Interest paid at the minimum", out(() => O.cardInterest, "cur", "key"), "", { b: true }),
+      row("Pay a fixed amount instead", inp("cardFixed")),
+      row("Months at the fixed payment", out(() => O.cardFixedMonths, "int", "out"), () => isNum(O.cardFixedMonths) ? (O.cardFixedMonths / 12).toFixed(1) + " years" : ""),
+      row("Interest at the fixed payment", out(() => O.cardFixedInterest, "cur", "out")),
+      callout(() => `Same card, same balance. A fixed ${money(S.cardFixed)}/month saves ${isNum(O.cardFixedInterest) ? money(O.cardInterest - O.cardFixedInterest) : "—"} in interest. Card companies set the minimum low on purpose.`)),
+    notes("Snowball: pay minimums on everything and put every extra dollar on the SMALLEST balance; when it's gone, roll its payment to the next. Avalanche: same, but target the HIGHEST interest rate first. Both keep your total monthly payment constant.",
+      "Interest is figured monthly (APR / 12) with payments at month end. Real loans differ slightly. \"Minimums only\" doesn't roll freed-up payments forward, the way most people actually drift through debt.")
+  ]);
+
+  /* ---------- BIG PURCHASES ---------- */
+  tab("big", "Big Purchases", "Earn & spend", () => [
+    card("The car",
+      row("Price (out the door)", inp("carPrice"), "Used is usually the better deal: new cars lose ~20% in year one"),
+      row("Down payment", inp("carDown", "pct"), "20% keeps you from owing more than it's worth"),
+      row("Loan rate (APR)", inp("carApr", "pct"), "Example rate. Check your credit union first"),
+      row("Loan length (months)", inp("carTerm", "int"), "4 years or less"),
+      row("Insurance per month", inp("carIns"), "Get quotes BEFORE you buy"),
+      row("Gas or charging per month", inp("carGas")),
+      row("Maintenance & repairs per year", inp("carMaint"), "Tires, oil, brakes, the unexpected"),
+      row("Loan amount", out(() => O.carLoan)),
+      row("Monthly loan payment", out(() => O.carPmt, "cur", "out")),
+      row("Total interest on the loan", out(() => O.carInterest, "cur", "", { neg: true })),
+      row("TRUE MONTHLY COST OF THE CAR", out(() => O.carTotal, "cur", "key big"), "◄ payment + insurance + gas + upkeep", { b: true, strong: true }),
+      row("Share of your gross monthly pay", out(() => O.carShare, "pct", "out"), h("span", null, badge(() => O.carShare <= 0.1 ? ["Within the 10% guideline", true] : [`Over the 10% guideline by ${money(O.carTotal - O.grossM * 0.1)}/month`, false]))),
+      row("MOST CAR YOU CAN AFFORD (10% rule)", out(() => O.carMax, "cur", "key"), "Same down payment, rate and term", { b: true }),
+      table(["Same car, longer loan", "Monthly payment", "Total interest", "Extra interest vs. 48 months"], O.carTerms.map((t, i) => [t.t + " months", out(() => O.carTerms[i].p), out(() => O.carTerms[i].i, "cur", "", { neg: true }), out(() => O.carTerms[i].extra)])),
+      h("p", { class: "small" }, "A longer loan shrinks the payment but grows the interest, and you'll owe more than the car is worth for years. If you need 72 months to afford it, it's too much car.")),
+    card("The house",
+      row("Home price", inp("homePrice")),
+      row("Down payment", inp("homeDown", "pct"), "Under 20% means PMI"),
+      row("Mortgage rate", inp("homeRate", "pct"), "Example rate. Check today's rates"),
+      row("Loan term (years)", inp("homeTerm", "int"), "15-year loans cost far less interest"),
+      row("Property tax rate (per year)", inp("propTax", "pct"), "Indiana median ~0.77%; varies by county"),
+      row("Homeowners insurance (per year)", inp("homeIns")),
+      row("HOA dues (per month)", inp("hoa")),
+      row("PMI rate if down payment < 20%", inp("pmi", "pct"), "Per year, on the loan"),
+      row("Closing costs (% of price)", inp("closing", "pct"), "Typically a few % of the price"),
+      row("Other monthly debt payments", link(() => O.otherDebt), "Car + student loan, from the Budget tab"),
+      row("Loan amount", out(() => O.homeLoan)),
+      row("Principal & interest", out(() => O.pi), "per month"),
+      row("Property tax", out(() => O.homeTax)),
+      row("Homeowners insurance", out(() => O.homeInsM)),
+      row("PMI", out(() => O.pmiM)),
+      row("HOA", out(() => S.hoa)),
+      row("TOTAL MONTHLY HOUSING COST", out(() => O.piti, "cur", "key big"), "◄ what the bank calls PITI", { b: true, strong: true }),
+      row("Housing ratio (guideline: 28% or less)", out(() => O.frontRatio, "pct", "out"), h("span", null, badge(() => O.frontRatio <= 0.28 ? ["Within guideline", true] : [`Over by ${money(O.piti - 0.28 * O.grossM)}/month`, false]))),
+      row("Total debt ratio (guideline: 36% or less)", out(() => O.backRatio, "pct", "out"), h("span", null, badge(() => O.backRatio <= 0.36 ? ["Within guideline", true] : [`Over by ${money(O.piti + O.otherDebt - 0.36 * O.grossM)}/month`, false]))),
+      row("Cash needed at closing", out(() => O.cashClose, "cur", "out"), "Down payment + closing costs. Your emergency fund stays untouched"),
+      row("Total interest over the life of the loan", out(() => O.homeInterest, "cur", "", { neg: true }), () => O.homeLoan ? `That's ${F.pct0(O.homeInterest / O.homeLoan)} of the loan, paid again in interest` : ""),
+      row("MOST HOUSE YOU CAN AFFORD (28/36 rules)", out(() => O.homeMax, "cur", "key big"), "At this income, rate, down payment and debt load", { b: true, strong: true })),
+    card("Pay the mortgage off faster",
+      row("Extra principal each month", inp("extraPrin")),
+      row("Months to pay off", out(() => O.fastMonths, "int", "out"), () => `${(O.fastMonths / 12).toFixed(1)} years instead of ${S.homeTerm}`),
+      row("Years saved", out(() => O.yearsSaved, "n1", "out")),
+      row("INTEREST SAVED", out(() => O.interestSaved, "cur", "key"), "", { b: true })),
+    notes("The 10% car rule and the 28/36 housing rules are common lender and planner guidelines. They are starting points, not limits: lower is better.",
+      "Mortgage math assumes a fixed rate. PMI typically drops off once you reach 20% equity. Taxes, insurance and HOA dues usually rise over time. Renting while you save is a valid strategy.")
+  ]);
+
+  /* ---------- THE $1M NUMBER ---------- */
+  tab("m1", "The $1M Number", "Grow", () => [
+    card(() => `Inputs: ${money(S.m1Monthly)} a month, starting at 20`,
+      row("Initial investment", inp("m1Initial"), "You can start with nothing. That's the point"),
+      row("Monthly contribution", inp("m1Monthly"), "Raised each year with inflation (see Step 3)"),
+      row("Market return (S&P average)", link(() => S.ret, "pct"), h("span", null, "From ", AY(), ": long-run S&P 500 average since 1928")),
+      row("Inflation", link(() => S.infl, "pct"), "CPI-U 1980-2025 average"),
+      row("Years invested (age 20 to 65)", inp("m1Years", "int"))),
+    card("Step 1: the big number (what every online calculator shows you)",
+      row("Value at the end (future dollars)", out(() => O.m1Nominal, "cur", "out")),
+      row("Total you actually contributed", out(() => O.m1Contrib), "Everything above that is compounding, not saving")),
+    card("Step 2: but that's a future dollar. What is it worth today?",
+      row("Inflation multiplier", out(() => O.m1InflMult, "n1"), () => `Prices multiply ${O.m1InflMult.toFixed(1)}x. A $5 coffee becomes about ${money(5 * O.m1InflMult)}.`),
+      row("Step 1 value, in today's dollars", out(() => O.m1Deflated, "cur", "out"), () => `Honest, but it assumes you never once raise your ${money(S.m1Monthly)}.`)),
+    card(() => `Step 3: you WILL raise your ${money(S.m1Monthly)} with inflation. That is the whole ballgame.`,
+      row("Real return: S&P average minus inflation", out(() => O.real, "pct2", "out"), () => `${F.pct(S.ret)} return vs ${F.pct(S.infl)} inflation = ${F.pct(O.real)} real`),
+      row("VALUE AT 65 (today's dollars)", out(() => O.m1Value, "cur", "key big"), "◄ THE $1M NUMBER", { b: true, strong: true }),
+      para(() => `Raising your contribution with inflation and then converting back to today's dollars cancel out. What's left is a flat ${money(S.m1Monthly)}/month growing at the real rate. One formula.`)),
+    card(() => `The cost of waiting: same ${money(S.m1Monthly)}/month, in today's dollars`,
+      table(["Start age", "Years to 65", "Value at 65", "You contributed", "Growth", "Cost of waiting"], O.m1Wait.map((w, i) => [String(w.age), String(w.years), out(() => O.m1Wait[i].value, "cur", i === 0 ? "out" : ""), out(() => O.m1Wait[i].contrib), out(() => O.m1Wait[i].growth), out(() => O.m1Wait[i].cost, "cur", "", { neg: i > 0 })])),
+      callout(() => `Waiting just 5 years (20 to 25) costs ${F.pct0(1 - O.m1Wait[1].value / O.m1Wait[0].value)} of the final result. Waiting is the most expensive thing on this page.`, "gold"),
+      chart(() => ({ type: "bar", data: { labels: O.m1Wait.map(w => "Start at " + w.age), datasets: [{ data: O.m1Wait.map(w => w.value), backgroundColor: O.m1Wait.map((w, i) => i === 0 ? GREEN : NAVY), borderRadius: 6 }] },
+        options: { maintainAspectRatio: false, scales: { y: moneyAxis(), x: { grid: { display: false } } }, plugins: { legend: { display: false }, title: { display: true, text: "Value at 65, in today's dollars" }, tooltip: tip } } }))),
+    notes(() => `Compounding: ${F.pct(S.ret)} is treated as a true annual return, applied monthly via (1+rate)^(1/12)-1. Compounding it monthly (rate/12) would overstate it as ${F.pct2(Math.pow(1 + S.ret / 12, 12) - 1)}.`,
+      "Using the long-run return with the higher recent inflation keeps this conservative. Past performance does not guarantee future results.")
+  ]);
+
+  /* ---------- TIME VALUE OF MONEY ---------- */
+  tab("tvm", "Time Value of Money", "Grow", () => {
+    const rows = O.tv.map((r, i) => {
+      const lab = i === 0 ? "Your turn (years from About You)" : null;
+      const labelNode = i === 0 ? lab : dyn(() => {
+        const x = O.tv[i];
+        if (i === 4) return `Double it: ${money(x.monthly)}/month`;
+        if (i === 5) return `Same amount if markets repeat 1980-2025 (${F.pct(S.strong)})`;
+        if (i === 6) return `Same amount in a savings account (${F.pct0(S.hys)})`;
+        return x.label;
+      });
+      const cells = i === 0
+        ? [labelNode, inp(["tvYour", 0]), inp(["tvYour", 1]), inp(["tvYour", 2], "pct", { allowBlank: true, linked: () => O.real }), inp(["tvYour", 3], "int")]
+        : [labelNode, inp(["tvStart", i - 1]), out(() => O.tv[i].monthly), out(() => O.tv[i].rate, "pct"), inp(["tvYears", i - 1], "int")];
+      return { cls: i === 0 ? "hl" : "", cells: [...cells, out(() => O.tv[i].value, "cur", "out"), out(() => O.tv[i].put), out(() => O.tv[i].growth)] };
+    });
+    return [
+      card("Change any yellow box",
+        table(["Scenario", "Starting amount", "Monthly", "Real return", "Years", "Value at the end", "You put in", "Growth"], rows),
+        para(() => `Rule of 72: at ${F.pct(O.real)}, money doubles about every ${(72 / (O.real * 100)).toFixed(1)} years.`),
+        h("p", { class: "small" }, "All rates are after inflation (the S&P average minus inflation), so every value is in today's dollars. Clear the \"Your turn\" rate to link it back to About You.")),
+      card("Start at 20 vs. start at 35",
+        chart(() => ({ type: "line", data: { labels: O.tvAges.map(String), datasets: [
+          { label: "Start at 20", data: O.tvK, borderColor: GREEN, backgroundColor: "rgba(106,153,85,.15)", fill: true, borderWidth: 3, pointRadius: 3, tension: .25 },
+          { label: "Start at 35", data: O.tvL, borderColor: NAVY, backgroundColor: "rgba(26,34,51,.08)", fill: true, borderWidth: 3, pointRadius: 3, tension: .25 }] },
+          options: { maintainAspectRatio: false, interaction: { mode: "index", intersect: false }, scales: { y: moneyAxis(), x: { title: { display: true, text: "Age" } } }, plugins: { tooltip: tip } } })))
+    ];
+  });
+
+  /* ---------- 401K + MATCH ---------- */
+  tab("k401", "401K + Match", "Grow", () => [
+    card("Inputs",
+      row("Starting salary", link(() => S.salary), h("span", null, "From ", AY())),
+      row("You contribute", link(() => S.k401, "pct"), "6% is what most plans require for the full match"),
+      row("Employer matches", link(() => S.match, "pct"), "Dollar-for-dollar up to 6% is one common design"),
+      row("Real return (S&P average minus inflation)", link(() => O.real, "pct2"), "Same engine as every tab"),
+      row("Years", h("div", { class: "val" }, "45"), "The example: age 20 to 65. The Retirement Number tab uses YOUR age"),
+      row("Real raise each year (above inflation)", inp("raise", "pct"), "Raises and promotions beyond inflation. 1-3% is typical")),
+    card("What goes in every month",
+      row("Your contribution", out(() => O.kYou), () => money(O.kYou * 12) + " per year"),
+      row("Employer match", out(() => O.kEmp, "cur", "out"), () => money(O.kEmp * 12) + " per year of free money"),
+      row("TOTAL INVESTED EACH MONTH", out(() => O.kTot, "cur", "key"), "", { b: true }),
+      row("Instant return on your money, day one", out(() => O.kInstant, "pct0", "out"), "◄ before the market does anything. Nothing else in finance does this", { strong: true })),
+    card("What it becomes by 65 (today's dollars)",
+      row("Your contribution alone, without the match", out(() => O.kWithout)),
+      row("WITH the employer match", out(() => O.kWith, "cur", "out"), "", { b: true }),
+      row("What the match alone is worth", out(() => O.kMatchWorth, "cur", "key"), "◄ what you throw away by not contributing enough to get it", { b: true, strong: true }),
+      row(() => `Add a Roth IRA at ${money(S.m1Monthly)}/month`, out(() => O.kRoth)),
+      row("401K + MATCH + ROTH IRA", out(() => O.kAll, "cur", "key big"), () => `◄ the whole plan, starting on a ${money(S.salary)} salary`, { b: true, strong: true }),
+      chart(() => ({ type: "line", data: { labels: O.kTable.map(r => r.age), datasets: [
+        { label: "Your money in", data: O.kTable.map(r => r.you), borderColor: NAVY, backgroundColor: "rgba(26,34,51,.75)", fill: "origin", pointRadius: 0, stack: "s" },
+        { label: "Employer's money in", data: O.kTable.map(r => r.emp), borderColor: GOLD, backgroundColor: "rgba(207,185,145,.9)", fill: "-1", pointRadius: 0, stack: "s" },
+        { label: "Investment growth", data: O.kTable.map(r => r.growth), borderColor: GREEN, backgroundColor: "rgba(106,153,85,.55)", fill: "-1", pointRadius: 0, stack: "s" }] },
+        options: { maintainAspectRatio: false, interaction: { mode: "index", intersect: false }, scales: { y: Object.assign({ stacked: true }, moneyAxis()), x: { title: { display: true, text: "Age" }, ticks: { maxTicksLimit: 10 } } }, plugins: { title: { display: true, text: "How it builds (today's dollars)" }, tooltip: tip } } })),
+      h("details", null, h("summary", null, "Show the year-by-year table"),
+        table(["Age", "Salary", "Your money in", "Employer's money in", "Growth", "Total balance"], O.kTable.map((r, i) => [String(r.age), out(() => O.kTable[i].salary), out(() => O.kTable[i].you), out(() => O.kTable[i].emp), out(() => O.kTable[i].growth), out(() => O.kTable[i].bal, "cur", "out")])))),
+    notes("Salary rises with inflation PLUS the real raise each year, so every figure stays in today's dollars. Set the raise to 0% to see the flat-salary case.",
+      "2026 employee 401K limit is $24,500 ($32,500 if 50+; $35,750 if age 60-63). The match does not count against your limit. 401K money is taxed on withdrawal (unless Roth 401K); a Roth IRA is tax-free on withdrawal. That's why you want both.")
+  ]);
+
+  /* ---------- FEE DRAG ---------- */
+  tab("fees", "Fee Drag", "Grow", () => [
+    card("Inputs",
+      row("Starting balance", inp("fdStart")),
+      row("Monthly contribution", inp("fdMonthly"), "Raised with inflation each year, so results are in today's dollars"),
+      row("Years invested", link(() => O.years, "int"), h("span", null, "From ", AY())),
+      row("Market return before fees", link(() => S.ret, "pct")),
+      row("Inflation", link(() => S.infl, "pct")),
+      row("Total you put in", out(() => O.fdPut))),
+    card("What each choice leaves you (today's dollars)",
+      table(["Where the money sits", "Annual fee", "Return after fees & inflation", "Value at the end", "Lost to fees vs. index fund", "Share lost"],
+        S.fdOpts.map((o, i) => ({ cls: i === 0 ? "hl" : "", cells: [inp(["fdOpts", i, 0], "txt"), inp(["fdOpts", i, 1], "pct"), out(() => O.fd[i].r, "pct2"), out(() => O.fd[i].value, "cur", i === 0 ? "key" : "out"), out(() => O.fd[i].lost, "cur", "", { neg: i > 0 }), out(() => O.fd[i].lostPct, "pct0", "", { neg: i > 0 })] }))),
+      callout(() => `That 1% advisor fee costs ${money(O.fd[3].lost)}: ${F.pct0(O.fd[3].lostPct)} of everything you would have had, and ${(O.fdPut ? O.fd[3].lost / O.fdPut : 0).toFixed(1)}x everything you put in.`),
+      chart(() => ({ type: "bar", data: { labels: O.fd.map(x => x.label), datasets: [{ data: O.fd.map(x => x.value), backgroundColor: O.fd.map((x, i) => i === 0 ? GREEN : NAVY), borderRadius: 5 }] },
+        options: { indexAxis: "y", maintainAspectRatio: false, scales: { x: moneyAxis(), y: { grid: { display: false } } }, plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => money(c.parsed.x) } } } } }))),
+    card("How to keep fees low",
+      h("ul", { class: "tips" },
+        h("li", null, "Look up the \"expense ratio\" on any fund's fact sheet. Broad index funds often charge under 0.10% a year."),
+        h("li", null, "In a 401K, the lowest-cost options are usually an S&P 500 or total-market index fund, or a target-date index fund."),
+        h("li", null, "Good advice can be worth paying for, especially for taxes and big decisions. Ask: \"Are you a fee-only fiduciary?\" and \"What will I pay, all-in, in dollars per year?\" A flat or hourly fee often costs far less than 1% of assets."),
+        h("li", null, "Watch for sales loads, 12b-1 fees, and products with surrender charges."),
+        h("li", null, "Over decades, fees are one of the few things you control completely."))),
+    notes("Fees shown are illustrative, typical levels. Check your actual fund's expense ratio and any advisory or product fees.",
+      "This is about cost, not whether advice is worth it. An advisor who keeps you from panic-selling in a crash may earn the fee. Know what you pay.")
+  ]);
+
+  /* ---------- RETIREMENT NUMBER ---------- */
+  tab("retire", "Retirement Number", "Plan & track", () => [
+    card("Inputs",
+      row("Target, in TODAY'S dollars", inp("target"), "What would make you comfortable if you retired today?"),
+      row("Inflation", link(() => S.infl, "pct")),
+      row("Real return (S&P average minus inflation)", link(() => O.real, "pct2")),
+      row(() => `Years to grow (age ${S.age} to ${S.retAge})`, link(() => O.years, "int"), h("span", null, "Set on ", AY())),
+      row("Already saved for retirement", link(() => S.saved)),
+      row("Safe withdrawal rate", inp("swr", "pct"), "The 4% rule: see notes")),
+    card("What that actually means",
+      row("That target in future dollars", out(() => O.rnFuture, "cur", "out"), () => `◄ the sticker price in ${new Date().getFullYear() + O.years} dollars. Inflation, not greed.`),
+      row("Income it supports, per year", out(() => O.rnIncome, "cur", "out"), "In today's dollars, raised with inflation every year"),
+      row("...per month", out(() => O.rnIncome / 12))),
+    card("What it takes to get there",
+      row("What you've already saved grows into", out(() => O.rnSavedGrows)),
+      row("Still needed from new saving", out(() => O.rnStill)),
+      row("REQUIRED MONTHLY SAVING", out(() => O.rnNeed, "cur", "key big"), "◄ per month, in today's dollars, raised with inflation each year", { b: true, strong: true }),
+      row("Which is, per day", out(() => O.rnDay, "cur2"), () => O.rnDay < 20 ? "Less than lunch. Starting early is the entire secret." : `About ${money(O.rnDay)} a day. Your employer match and future raises carry a big share of it.`),
+      h("p", { class: "small" }, dyn(() => `Age 50+? Your 401K limit rises to ${money(S.lim401_50)}/yr (vs ${money(S.lim401)}) and your IRA limit to $8,600. Use them.`))),
+    card(() => `The basic plan: ${F.pct0(S.k401)} 401K + the match + ${money(S.m1Monthly)}/month in a Roth IRA`,
+      table(["Source", "Per month", "Value at retirement (today's $)", "% of your target"], [
+        [dyn(() => `401K: your ${F.pct0(S.k401)} (flat salary)`), link(() => O.kYou), out(() => O.rnPlan[0].v), out(() => O.rnPlan[0].pct, "pct0")],
+        [dyn(() => `401K: employer's ${F.pct0(S.match)} match`), link(() => O.kEmp), out(() => O.rnPlan[1].v), out(() => O.rnPlan[1].pct, "pct0")],
+        [dyn(() => `Roth IRA at ${money(S.m1Monthly)}/month`), link(() => S.m1Monthly), out(() => O.rnPlan[2].v), out(() => O.rnPlan[2].pct, "pct0")],
+        ["What you've already saved", "", out(() => O.rnPlan[3].v), out(() => O.rnPlan[3].pct, "pct0")],
+        { cls: "tot", cells: ["TOTAL", out(() => O.rnPlanM, "cur", "out"), out(() => O.rnPlanV, "cur", "key"), out(() => O.rnPlanPct, "pct0", "key")] }]),
+      callout(() => O.rnPlanPct >= 1 ? `On track: this plan alone reaches ${F.pct0(O.rnPlanPct)} of your target. No side hustle, inheritance or lucky stock pick required: just the 401K box checked and ${money(S.m1Monthly)} a month in a Roth IRA, starting now.` : `Not there yet: you need about ${money(O.rnNeed)}/month in total. Raise your 401K by 1% with every raise until you get there.`),
+      chart(() => ({ type: "bar", data: { labels: ["401K: you", "401K: match", "Roth IRA", "Already saved"], datasets: [{ data: O.rnPlan.map(x => x.v), backgroundColor: [NAVY, GOLD, GREEN, GREY], borderRadius: 5 }] },
+        options: { indexAxis: "y", maintainAspectRatio: false, scales: { x: moneyAxis(), y: { grid: { display: false } } }, plugins: { legend: { display: false }, title: { display: true, text: "What gets you there (today's dollars)" }, tooltip: { callbacks: { label: c => money(c.parsed.x) } } } } }))),
+    card("What if returns are lower? (the honest stress test)",
+      table(["If the market averages", "Real return", "You'd need per month", () => `Your ${money(O.rnPlanM)}/mo plan gives you`], [
+        [inp("stress1", "pct"), out(() => O.rnStress[0].rr, "pct"), out(() => O.rnStress[0].need), out(() => O.rnStress[0].gives)],
+        [inp("stress2", "pct"), out(() => O.rnStress[1].rr, "pct"), out(() => O.rnStress[1].need), out(() => O.rnStress[1].gives)],
+        { cls: "hl", cells: [link(() => S.ret, "pct"), out(() => O.rnStress[2].rr, "pct"), out(() => O.rnStress[2].need, "cur", "out"), out(() => O.rnStress[2].gives, "cur", "out")] },
+        [link(() => S.strong, "pct"), out(() => O.rnStress[3].rr, "pct"), out(() => O.rnStress[3].need), out(() => O.rnStress[3].gives)]]),
+      para(() => `This plan assumes ${F.pct0(S.ret)}, the long-run S&P 500 average. If returns average only ${F.pct0(S.stress1)}, you would need about ${money(O.rnStress[0].need)}/month to reach ${money(S.target)}. If markets repeat 1980-2025 (${F.pct(S.strong)}), about ${money(O.rnStress[3].need)}. Plan on the average, keep raising your savings as your pay grows, and treat a better market as a bonus.`)),
+    notes("The 4% rule: a common planning guideline that a portfolio can support roughly 4% of its value in annual withdrawals, inflation-adjusted, over a 30-year retirement. A rule of thumb, not a guarantee.",
+      "All contributions are assumed to rise with inflation, so every figure stays in today's dollars. Social Security and pensions are not included: they're extra.",
+      "Not personalized financial advice. For your specific situation, work with a CFP.")
+  ]);
+
+  /* ---------- BACKUP TO A FILE ---------- */
+  function backupButtons() {
+    const file = h("input", { type: "file", accept: ".json,application/json", style: "display:none" });
+    file.addEventListener("change", () => {
+      const f = file.files[0]; if (!f) return;
+      f.text().then(txt => {
+        try {
+          const d = JSON.parse(txt);
+          if (!d || !Array.isArray(d.nwYears) || typeof d.salary !== "number") throw new Error("not a workbook file");
+          delete d._v; S = Object.assign(clone(DEFAULTS), d);
+          inputsRefresh.forEach(fn => fn()); renderNW(); recalc();
+          alert("Your numbers are loaded.");
+        } catch (e) { alert("That file doesn't look like a saved Financial Freedom Workbook file."); }
+        file.value = "";
+      });
+    });
+    const saveBtn = h("button", { type: "button", class: "btn", onclick: () => {
+      const blob = new Blob([JSON.stringify(Object.assign({ _v: 1 }, S), null, 1)], { type: "application/json" });
+      const a = h("a", { href: URL.createObjectURL(blob), download: "my-financial-numbers-" + new Date().toISOString().slice(0, 10) + ".json" });
+      document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    } }, "Save my numbers to a file");
+    const loadBtn = h("button", { type: "button", class: "btn", onclick: () => file.click() }, "Load numbers from a file");
+    return h("div", { class: "btnrow" }, saveBtn, loadBtn, file);
+  }
+
+  /* ---------- NET WORTH ---------- */
+  tab("networth", "Net Worth", "Plan & track", () => {
+    const root = h("div");
+    const groups = [["cash", "Cash & savings"], ["taxable", "Taxable investments"], ["retire", "Retirement accounts"], ["property", "Property"], ["liab", "Liabilities (what you owe)"]];
+    const hasData = (arr) => arr.some(v => v != null && v !== "");
+    renderNW = function () {
+      const prevU = updaters, prevR = inputsRefresh; updaters = []; inputsRefresh = [];
+      root.innerHTML = "";
+      const Y = S.nwYears.length, last = S.nwYears[Y - 1];
+      const nextYear = String((parseInt(last, 10) || new Date().getFullYear()) + 1);
+      root.append(card("Your years",
+        para("Track it once a year, around the same date (New Year's is easy to remember). Add the new year, fill in what you own and what you owe, and watch the change line. The trend matters more than the number."),
+        h("div", { class: "btnrow" },
+          h("button", { type: "button", class: "btn primary", onclick: () => {
+            S.nwYears.push(nextYear);
+            Object.values(S.nw).forEach(g => g.forEach(r => r[1].push(null)));
+            renderNW(); recalc();
+          } }, `+ Add ${nextYear}`),
+          Y > 1 ? h("button", { type: "button", class: "btn", onclick: () => {
+            const filled = Object.values(S.nw).some(g => g.some(r => r[1][Y - 1] != null && r[1][Y - 1] !== ""));
+            if (filled && !confirm(`Remove ${last} and the numbers in it?`)) return;
+            S.nwYears.pop(); Object.values(S.nw).forEach(g => g.forEach(r => r[1].pop()));
+            renderNW(); recalc();
+          } }, `Remove ${last}`) : null),
+        h("p", { class: "small" }, "Your numbers are saved in this browser on this device. To keep them safe (or move them to another computer), save them to a file once a year:"),
+        backupButtons()));
+      const head = () => ["Item", ...S.nwYears.map((_, y) => dyn(() => S.nwYears[y])), "Change", "Tip", ""];
+      groups.forEach(([gk, title]) => {
+        const rows = S.nw[gk].map((r, i) => {
+          const cells = [inp(["nw", gk, i, 0], "txt")];
+          S.nwYears.forEach((_, y) => {
+            const prev = y > 0 ? S.nw[gk][i][1][y - 1] : null;
+            cells.push(inp(["nw", gk, i, 1, y], "cur", { allowBlank: true, placeholder: prev != null && prev !== "" ? Number(prev).toLocaleString("en-US") : "" }));
+          });
+          cells.push(out(() => { const v = S.nw[gk][i][1], L = O.nw.latest; return L > 0 && v[L] != null && v[L - 1] != null ? n(v[L]) - n(v[L - 1]) : ""; }, "cur", "", { negIfBelow0: gk !== "liab" }));
+          cells.push(h("span", { class: "small" }, r[2] || ""));
+          cells.push(h("button", { type: "button", class: "x", title: "Remove this line", "aria-label": "Remove this line", onclick: () => {
+            if (hasData(S.nw[gk][i][1]) && !confirm(`Remove "${S.nw[gk][i][0]}" and its numbers?`)) return;
+            S.nw[gk].splice(i, 1); renderNW(); recalc();
+          } }, "×"));
+          return cells;
+        });
+        rows.push({ cls: "tot", cells: ["Total", ...S.nwYears.map((_, y) => out(() => O.nw.filled[y] ? O.nw[gk][y] : "")), "", "", ""] });
+        root.append(card(title, table(head(), rows, "nwt"),
+          h("button", { type: "button", class: "btn add", onclick: () => { S.nw[gk].push(["New item", S.nwYears.map(() => null), ""]); renderNW(); recalc(); } }, "+ Add a line")));
+      });
+      root.append(card("Your net worth",
+        table(["", ...S.nwYears.map((_, y) => dyn(() => S.nwYears[y]))], [
+          ["Total assets", ...S.nwYears.map((_, y) => out(() => O.nw.filled[y] ? O.nw.assets[y] : ""))],
+          ["Total liabilities", ...S.nwYears.map((_, y) => out(() => O.nw.filled[y] ? O.nw.liab[y] : ""))],
+          { cls: "tot", cells: ["NET WORTH", ...S.nwYears.map((_, y) => out(() => O.nw.filled[y] ? O.nw.net[y] : "", "cur", "key", { negIfBelow0: true }))] },
+          ["Change vs. prior year", ...S.nwYears.map((_, y) => out(() => O.nw.change[y], "cur", "out", { negIfBelow0: true }))],
+          ["Liquid assets (cash + taxable)", ...S.nwYears.map((_, y) => out(() => O.nw.filled[y] ? O.nw.liquid[y] : ""))],
+          ["Debt-to-asset ratio (falling is good)", ...S.nwYears.map((_, y) => out(() => O.nw.filled[y] ? O.nw.ratio[y] : "", "pct0"))]
+        ], "nwt")));
+      nwUpd = updaters; const myRefresh = inputsRefresh;
+      updaters = prevU; inputsRefresh = prevR;
+      nwRefresh = myRefresh;
+      nwUpd.forEach(f => f());
+    };
+    let nwRefresh = [];
+    renderNW();
+    return [
+      root,
+      card("Net worth over time", chart(() => {
+        const ys = S.nwYears.map((_, y) => y).filter(y => O.nw.filled[y]);
+        return { type: "bar", data: { labels: ys.map(y => S.nwYears[y]), datasets: [
+          { label: "Net worth", data: ys.map(y => O.nw.net[y]), backgroundColor: ys.map((y, k) => k > 0 && O.nw.net[y] < O.nw.net[ys[k - 1]] ? "#C0504D" : GREEN), borderRadius: 6, order: 2 },
+          { label: "Assets", type: "line", data: ys.map(y => O.nw.assets[y]), borderColor: NAVY, backgroundColor: NAVY, pointRadius: 4, order: 1 },
+          { label: "Liabilities", type: "line", data: ys.map(y => O.nw.liab[y]), borderColor: GOLD, backgroundColor: GOLD, pointRadius: 4, order: 1 }] },
+          options: { maintainAspectRatio: false, scales: { y: moneyAxis(), x: { grid: { display: false } } }, plugins: { tooltip: tip } } };
+      })),
+      notes("Illustrative numbers for someone about three years into an $80,000 job. Replace them with your own. An empty box in a new year shows last year's number in grey as a reminder.",
+        "List what things would sell for today, not what you paid. Retirement accounts are shown at full balance; taxes and penalties apply if you withdraw early.",
+        "A negative net worth early on is common, especially with student loans. What matters is that the change is positive every year.")
+    ];
+  });
+
+  /* =================================================== mount */
+  const nav = document.getElementById("nav"), main = document.getElementById("main");
+  let lastGroup = null;
+  TABS.forEach(t => {
+    if (t.group !== lastGroup) { nav.append(h("div", { class: "grp" }, t.group)); lastGroup = t.group; }
+    nav.append(h("a", { href: "#" + t.id, "data-id": t.id, onclick: e => { e.preventDefault(); show(t.id); } }, t.nav));
+    const sec = h("section", { class: "tab", id: "tab-" + t.id });
+    if (t.id !== "start") {
+      const titles = { about: ["About You", "Set these once and every tab uses them. Put in your real age, pay and savings."],
+        paycheck: ["Your Paycheck", "Your salary is not your income. This is the number your whole life has to fit inside."],
+        budget: ["The Budget", "Every dollar needs an assignment. The 50/30/20 rule on your real take-home pay."],
+        goals: ["Goals & Emergency Fund", "Turn 'someday' into a monthly number. Your safety net comes first."],
+        debt: ["Debt Payoff", "Which debt first, and the month you're free."],
+        big: ["Big Purchases", "What a car and a house really cost. Car costs under 10% of gross pay · housing under 28% · all debt under 36%."],
+        m1: ["The $1M Number", "Build it in three steps. Only the yellow boxes are inputs."],
+        tvm: ["Time Value of Money", "Same money, different choices. Time does the heavy lifting."],
+        k401: ["Your 401K and the Employer Match", "The only free money you will ever be offered."],
+        fees: ["Fee Drag", "Fees are charged on your WHOLE balance, every year. Small percent, huge dollars."],
+        retire: ["Your Retirement Number", "How much is enough, and are you on track? Works at any age."],
+        networth: ["Net Worth", "What you own minus what you owe. Track it once a year: the trend matters more than the number."] };
+      const [tt, sub] = titles[t.id];
+      sec.append(h("h1", { class: "t" }, tt), h("p", { class: "sub" }, sub));
+    }
+    sec.append(...t.build());
+    sec.append(h("footer", null, "Educational model, not personalized financial advice. Mike Iem is not a licensed financial advisor. Past performance does not guarantee future results.",
+      h("span", { class: "noprint" }, "  ·  Your entries stay in this browser.")));
+    main.append(sec);
+  });
+  function show(id) {
+    if (!TABS.some(t => t.id === id)) id = "start";
+    document.querySelectorAll(".tab").forEach(s => s.classList.toggle("on", s.id === "tab-" + id));
+    nav.querySelectorAll("a").forEach(a => a.classList.toggle("on", a.dataset.id === id));
+    if (location.hash !== "#" + id) history.replaceState(null, "", "#" + id);
+    window.scrollTo(0, 0);
+    drawCharts();
+  }
+  window.addEventListener("hashchange", () => show(location.hash.slice(1)));
+  document.getElementById("reset").addEventListener("click", () => {
+    if (!confirm("Reset every box to the example numbers? Your entries in this browser will be cleared.")) return;
+    S = clone(DEFAULTS); try { localStorage.removeItem(STORE); } catch (e) {}
+    inputsRefresh.forEach(f => f()); renderNW(); recalc();
+  });
+  document.getElementById("print").addEventListener("click", () => window.print());
+  updaters.forEach(f => f());
+  show(location.hash.slice(1) || "start");
+  window.__ffw = { get O() { return O; }, get S() { return S; }, recalc };
+})();
+
+</script>
+</body>
+</html>
