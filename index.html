@@ -87,12 +87,12 @@ footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);margin
 .badge{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:#E8EEF7;color:#1F4E79;font-weight:700}
 .badge.bad{background:#FDECEA;color:var(--red)}.badge.good{background:#E6F4EA;color:var(--green)}
 @media (max-width:860px){
- .wrap{grid-template-columns:1fr}
- nav.side{position:sticky;top:54px;height:auto;display:flex;overflow-x:auto;gap:4px;padding:8px;z-index:10;border-right:0;border-bottom:1px solid var(--line)}
- nav.side .grp{display:none}nav.side a{white-space:nowrap}
+ .wrap{grid-template-columns:minmax(0,1fr)}
+ nav.side{position:sticky;top:54px;height:auto;display:flex;flex-direction:row;overflow-x:auto;gap:4px;padding:8px;z-index:10;border-right:0;border-bottom:1px solid var(--line)}
+ nav.side .grp{display:none}nav.side a{white-space:nowrap;padding:11px 14px}
  main{padding:18px 14px 50px}
  .row{grid-template-columns:1fr 150px}.row .note{grid-column:1/-1;margin-top:-4px}
- .two{grid-template-columns:1fr}
+ .two{grid-template-columns:minmax(0,1fr)}
  header.top .hide-sm{display:none}
  table.g{font-size:13px}.scroll{overflow-x:auto}
 }
@@ -1234,6 +1234,8 @@ if (typeof module !== "undefined") module.exports = { DEFAULTS, compute, fvPos, 
     if (!TABS.some(t => t.id === id)) id = "start";
     document.querySelectorAll(".tab").forEach(s => s.classList.toggle("on", s.id === "tab-" + id));
     nav.querySelectorAll("a").forEach(a => a.classList.toggle("on", a.dataset.id === id));
+    const on = nav.querySelector("a.on");      // on phones the menu is one row: keep the chosen page in view
+    nav.scrollLeft = on.offsetLeft - (nav.clientWidth - on.offsetWidth) / 2;
     if (location.hash !== "#" + id) history.replaceState(null, "", "#" + id);
     window.scrollTo(0, 0);
     drawCharts();
