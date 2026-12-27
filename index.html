@@ -91,6 +91,15 @@ ul.tips{margin:6px 0;padding-left:20px}ul.tips li{margin:6px 0}
 table.g.rules th,table.g.rules td{text-align:left}
 table.rules td{vertical-align:top;padding:9px 8px}
 table.rules td:first-child{font-weight:700;width:30%}
+audio.pod{width:100%;margin:8px 0}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin:8px 0}
+.shots img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
+.shots b{display:block;margin:8px 0 2px;color:var(--navy)}
+.media{display:grid;grid-template-columns:minmax(200px,320px) 1fr;gap:18px;align-items:start;margin:8px 0}
+.media img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
+a.dl{display:inline-block;font-size:14px;padding:7px 14px;border-radius:8px;border:1px solid var(--navy);background:#fff;color:var(--navy);text-decoration:none}
+a.dl.big,button.btn.big{background:var(--navy);color:#fff;font-weight:700}
+@media (max-width:560px){.media{grid-template-columns:1fr}}
 details summary{cursor:pointer;color:#1F4E79;font-weight:600;padding:8px 0}
 footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);margin-top:30px;padding-top:12px}
 .badge{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:#E8EEF7;color:#1F4E79;font-weight:700}
@@ -683,7 +692,8 @@ if (typeof module !== "undefined") module.exports = { DEFAULTS, compute, fvPos, 
       ["fees", "Fee Drag", () => `Why a 1% advisor fee can quietly cost you ${F.pct0(O.fd[3].lostPct)} of everything you'd have.`],
       ["retire", "Retirement Number", () => "How much is enough, and are you on track? Works at any age."],
       ["networth", "Net Worth", () => "What you own minus what you owe. Track it once a year."],
-      ["roth", "Open a Roth IRA", () => "Do it today: what to have ready, the steps at Fidelity, and your first $100 invested."]
+      ["roth", "Open a Roth IRA", () => "Do it today: what to have ready, the steps at Fidelity, and your first $100 invested."],
+      ["workshop", "Workshop & Podcast", () => "Listen to the one-hour podcast. If you only do one thing here, do this. Plus the workshop slides and wallpapers."]
     ];
     return [
       h("div", { class: "hero" },
@@ -1284,12 +1294,70 @@ if (typeof module !== "undefined") module.exports = { DEFAULTS, compute, fvPos, 
       h("span", null, "Checked December 2026. Limits: IRS notice for 2027 (November 12, 2026) and IRS IRA contribution limits. Withdrawals: IRS Publication 590-B. Account details: ", site("https://www.fidelity.com/retirement/roth-ira", "Fidelity's Roth IRA page"), "."))
   ]);
 
+  /* ---------- WORKSHOP & PODCAST ---------- */
+  tab("workshop", "Workshop & Podcast", "From the workshop", () => {
+    const POD = "workshop/new-grad-financial-survival-guide.m4a", KEY = "ffw-podcast";
+    const pod = h("audio", { class: "pod", controls: "", preload: "metadata", src: POD, "aria-label": "The New Grad Financial Survival Guide podcast" });
+    // remember the spot, so an hour-long podcast can be finished later
+    let spot = 0, saved = 0;
+    try { spot = saved = +localStorage.getItem(KEY) || 0; } catch (e) {}
+    const clock = t => Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0");
+    const keep = t => { saved = t; try { localStorage.setItem(KEY, String(Math.floor(t))); } catch (e) {} };
+    const playFrom = t => {
+      const go = () => { pod.currentTime = t; pod.play().catch(() => {}); };
+      if (pod.readyState) go(); else { pod.addEventListener("loadedmetadata", go, { once: true }); pod.load(); }
+    };
+    const resume = h("button", { type: "button", class: "btn big", onclick: () => { playFrom(spot); resume.remove(); } }, "Pick up where you left off: " + clock(spot));
+    pod.addEventListener("timeupdate", () => { if (!pod.paused && Math.abs(pod.currentTime - saved) >= 15) keep(pod.currentTime); });
+    pod.addEventListener("pause", () => { if (pod.currentTime) keep(pod.ended ? 0 : pod.currentTime); });
+    pod.addEventListener("play", () => resume.remove());
+    const topics = [[0, "Your first paycheck"], [390, "The 50/30/20 budget"], [660, "Emergency fund"], [840, "Credit scores"], [1150, "Freezing your credit"],
+      [1500, "Renting or buying"], [1750, "Student loans: pay off or invest?"], [1950, "The first $100,000"], [2250, "The Roth IRA"], [2560, "Investing on autopilot"],
+      [2850, "What to do in a crash"], [3100, "If you're an international student"]];
+    const copy = h("button", { type: "button", class: "btn", onclick: () => {
+      const url = location.href.split("#")[0].split("?")[0] + "#workshop";
+      const ok = () => { copy.textContent = "Link copied"; setTimeout(() => { copy.textContent = "Copy a link to share"; }, 2500); };
+      (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(ok, () => prompt("Copy this link:", url));
+    } }, "Copy a link to share");
+    const wall = (file, small, title, text) => h("div", null,
+      h("a", { href: "workshop/" + file, target: "_blank", rel: "noopener" }, h("img", { src: "workshop/" + small, alt: title + " wallpaper", loading: "lazy", width: "800", height: "450" })),
+      h("b", null, title), h("p", { class: "small" }, text),
+      h("a", { class: "dl", href: "workshop/" + file, download: "" }, "Download wallpaper (6 MB)"));
+    return [
+      card("Listen to this first: the podcast",
+        h("p", { class: "para" }, h("b", null, "The New Grad Financial Survival Guide"), " · 57 minutes"),
+        para("If you only do one thing on this whole site, listen to this. Two hosts talk through everything in the workshop, from the day the job offer lands to your first $100 in a Roth IRA. They joke around, they explain the why behind every number, and you don't need to know anything about money to follow along. Play it in the car, at the gym or on a walk."),
+        pod,
+        spot > 30 ? h("div", { class: "btnrow" }, resume) : null,
+        h("p", { class: "small" }, "It keeps playing while you look at the other tabs, and this browser remembers your place. Jump to a topic (start times are approximate):"),
+        h("div", { class: "btnrow" }, topics.map(([t, name]) => h("button", { type: "button", class: "btn", onclick: () => playFrom(t) }, clock(t) + "  " + name))),
+        h("div", { class: "btnrow" }, h("a", { class: "dl", href: POD, download: "" }, "Download to listen offline (41 MB)"), copy)),
+      card("The slides",
+        h("div", { class: "media" },
+          h("a", { href: "workshop/financial-literacy-slides.pdf", target: "_blank", rel: "noopener" }, h("img", { src: "workshop/slides-small.jpg", alt: "Slide: Alex starts investing at 20 and Jordan at 30", loading: "lazy", width: "800", height: "450" })),
+          h("div", null,
+            para("The full deck from the workshop, 40 slides. The first half is the talk: your paycheck, budgeting, credit, the car and the house, then compounding, the Roth IRA and your first trade."),
+            para("The second half is a reference to keep: 12 money tips for your 20s and 30s, terms in plain English, stock market returns since 1980, student loans, credit cards, the 401K match, and apps and books to try."),
+            h("a", { class: "dl big", href: "workshop/financial-literacy-slides.pdf", target: "_blank", rel: "noopener" }, "Open the slides (PDF, 2 MB)")))),
+      card("Desktop wallpapers",
+        para("A daily reminder of why you started. Both are 4K (3840 × 2160). After downloading, right-click the picture and choose Set as desktop background, or on a Mac, Set Desktop Picture."),
+        h("div", { class: "shots" },
+          wall("start-early-wallpaper-4k.png", "start-early-wallpaper-small.jpg", "Starting early beats starting big", "$300 a month from age 22, and what waiting 10 years costs you."),
+          wall("401k-match-wallpaper-4k.png", "401k-match-wallpaper-small.jpg", "Always take the match", "How your 6% plus your employer's 6% grows over a career."))),
+      card("The spreadsheet",
+        para("The workbook behind the workshop's numbers. It has the same calculators as this site, in Excel."),
+        h("a", { class: "dl", href: "Financial_Freedom_Workbook.xlsx", download: "" }, "Download the Excel workbook")),
+      notes("Why the numbers differ: the slides use the stock market's strong 1980-2025 compound return, 12.1% a year. The wallpapers use the simple average for those years, 13.4%, which makes them the most optimistic. This site plans with a more careful 10%. None of them is a promise.",
+        "The slides mention a live Lock It Down session on December 2, 2026. That date has passed.")
+    ];
+  });
+
   /* =================================================== mount */
   const nav = document.getElementById("nav"), main = document.getElementById("main");
   let lastGroup = null;
   TABS.forEach(t => {
     if (t.group !== lastGroup) { nav.append(h("div", { class: "grp" }, t.group)); lastGroup = t.group; }
-    nav.append(h("a", { href: "#" + t.id, "data-id": t.id, class: t.id === "roth" ? "must" : "", onclick: e => { e.preventDefault(); show(t.id); } }, t.nav));
+    nav.append(h("a", { href: "#" + t.id, "data-id": t.id, class: t.id === "roth" || t.id === "workshop" ? "must" : "", onclick: e => { e.preventDefault(); show(t.id); } }, t.nav));
     const sec = h("section", { class: "tab", id: "tab-" + t.id });
     if (t.id !== "start") {
       const titles = { about: ["About You", "Set these once and every tab uses them. Put in your real age, pay and savings."],
@@ -1304,7 +1372,8 @@ if (typeof module !== "undefined") module.exports = { DEFAULTS, compute, fvPos, 
         fees: ["Fee Drag", "Fees are charged on your WHOLE balance, every year. Small percent, huge dollars."],
         retire: ["Your Retirement Number", "How much is enough, and are you on track? Works at any age."],
         networth: ["Net Worth", "What you own minus what you owe. Track it once a year: the trend matters more than the number."],
-        roth: ["Open Your Roth IRA", "The goal: your first $100 in a Roth IRA at Fidelity, and invested. Have everything below ready before you start."] };
+        roth: ["Open Your Roth IRA", "The goal: your first $100 in a Roth IRA at Fidelity, and invested. Have everything below ready before you start."],
+        workshop: ["Workshop & Podcast", "From Mike's Financial Literacy Workshop, November 18, 2026. Start with the podcast: it will help you the most."] };
       const [tt, sub] = titles[t.id];
       sec.append(h("h1", { class: "t" }, tt), h("p", { class: "sub" }, sub));
     }
