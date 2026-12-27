@@ -91,6 +91,7 @@ ul.tips{margin:6px 0;padding-left:20px}ul.tips li{margin:6px 0}
 table.g.rules th,table.g.rules td{text-align:left}
 table.rules td{vertical-align:top;padding:9px 8px}
 table.rules td:first-child{font-weight:700;width:30%}
+video.talk{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#1A2233;border-radius:8px;margin:8px 0}
 audio.pod{width:100%;margin:8px 0}
 .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin:8px 0}
 .shots img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
@@ -693,7 +694,7 @@ if (typeof module !== "undefined") module.exports = { DEFAULTS, compute, fvPos, 
       ["retire", "Retirement Number", () => "How much is enough, and are you on track? Works at any age."],
       ["networth", "Net Worth", () => "What you own minus what you owe. Track it once a year."],
       ["roth", "Open a Roth IRA", () => "Do it today: what to have ready, the steps at Fidelity, and your first $100 invested."],
-      ["workshop", "Workshop & Podcast", () => "Listen to the one-hour podcast. If you only do one thing here, do this. Plus the workshop slides and wallpapers."]
+      ["workshop", "Workshop & Podcast", () => "Listen to the one-hour podcast. If you only do one thing here, do this. Plus the workshop video, slides and wallpapers."]
     ];
     return [
       h("div", { class: "hero" },
@@ -1323,6 +1324,10 @@ if (typeof module !== "undefined") module.exports = { DEFAULTS, compute, fvPos, 
       h("a", { href: "workshop/" + file, target: "_blank", rel: "noopener" }, h("img", { src: "workshop/" + small, alt: title + " wallpaper", loading: "lazy", width: "800", height: "450" })),
       h("b", null, title), h("p", { class: "small" }, text),
       h("a", { class: "dl", href: "workshop/" + file, download: "" }, "Download wallpaper (6 MB)"));
+    // one at a time: starting the video pauses the podcast, and the other way round
+    const talk = h("video", { class: "talk", controls: "", playsinline: "", preload: "none", poster: "workshop/slides-small.jpg", src: "workshop/workshop-talk.mp4", "aria-label": "Video of the Financial Literacy Workshop" });
+    talk.addEventListener("play", () => pod.pause());
+    pod.addEventListener("play", () => talk.pause());
     return [
       card("Listen to this first: the podcast",
         h("p", { class: "para" }, h("b", null, "The New Grad Financial Survival Guide"), " · 57 minutes"),
@@ -1332,6 +1337,11 @@ if (typeof module !== "undefined") module.exports = { DEFAULTS, compute, fvPos, 
         h("p", { class: "small" }, "It keeps playing while you look at the other tabs, and this browser remembers your place. Jump to a topic (start times are approximate):"),
         h("div", { class: "btnrow" }, topics.map(([t, name]) => h("button", { type: "button", class: "btn", onclick: () => playFrom(t) }, clock(t) + "  " + name))),
         h("div", { class: "btnrow" }, h("a", { class: "dl", href: POD, download: "" }, "Download to listen offline (41 MB)"), copy)),
+      card("Watch the workshop",
+        h("p", { class: "para" }, h("b", null, "Mike's live Teams talk, November 18, 2026"), " · 27 minutes"),
+        para("The main talk with the slides on screen: your first paycheck, budgeting, credit cards, the car and the house, why starting at 20 beats starting at 30, the Roth IRA, and what to buy first. Mike's own money mistakes are in there too, so you can skip them."),
+        talk,
+        h("p", { class: "small" }, "Best on Wi-Fi: it's 71 MB. Shortened to protect the privacy of guests, family and friends.")),
       card("The slides",
         h("div", { class: "media" },
           h("a", { href: "workshop/financial-literacy-slides.pdf", target: "_blank", rel: "noopener" }, h("img", { src: "workshop/slides-small.jpg", alt: "Slide: Alex starts investing at 20 and Jordan at 30", loading: "lazy", width: "800", height: "450" })),
