@@ -1,6 +1,6 @@
 # Financial Freedom Workbook
 
-Free, interactive money tools for every stage of life: paycheck, budget, emergency fund and goals, debt payoff, car and house affordability, the $1M number, time value of money, 401K match, fee drag, retirement number and net worth.
+Free, interactive money tools for every stage of life: paycheck, budget, emergency fund and goals, debt payoff, car and house affordability, the $1M number, time value of money, 401K match, fee drag, retirement number and net worth. Plus a step-by-step guide to opening a Roth IRA and investing the first $100.
 
 Open `index.html`, change any yellow box, and everything updates. Entries are saved in your own browser only. Nothing is sent anywhere.
 

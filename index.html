@@ -28,6 +28,7 @@ nav.side .grp{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform
 nav.side a{display:block;padding:7px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14px}
 nav.side a:hover{background:#ECE5D8}
 nav.side a.on{background:var(--navy);color:#fff;font-weight:600}
+nav.side a.must{font-weight:800;border:2px solid var(--gold-d);margin-top:2px}
 main{padding:26px 34px 60px;max-width:1080px;width:100%}
 .tab{display:none}.tab.on{display:block}
 h1.t{margin:0 0 4px;font-size:28px;line-height:1.2;color:var(--navy)}
@@ -82,6 +83,14 @@ table.g tr.hl td{background:#F3F8EF}
 .legend i{display:inline-block;width:16px;height:16px;border-radius:4px;vertical-align:-3px;margin-right:6px;border:1px solid rgba(0,0,0,.1)}
 ol.steps{margin:6px 0;padding-left:20px}ol.steps li{margin:6px 0}
 ul.tips{margin:6px 0;padding-left:20px}ul.tips li{margin:6px 0}
+.ck{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start;padding:10px 0;border-bottom:1px dashed #EEE8DD;cursor:pointer}
+.ck:last-child{border-bottom:none}
+.ck input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--navy);cursor:pointer}
+.ck b{display:block;color:var(--navy)}
+.ck span{color:var(--muted);font-size:14px}
+table.g.rules th,table.g.rules td{text-align:left}
+table.rules td{;vertical-align:top;padding:9px 8px}
+table.rules td:first-child{font-weight:700;width:30%}
 details summary{cursor:pointer;color:#1F4E79;font-weight:600;padding:8px 0}
 footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);margin-top:30px;padding-top:12px}
 .badge{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:#E8EEF7;color:#1F4E79;font-weight:700}
@@ -183,6 +192,7 @@ const DEFAULTS = {
   // Retirement number
   target: 3000000, swr: 0.04, stress1: 0.06, stress2: 0.08,
   // Net worth: years oldest -> newest; each line is [label, [value per year], tip]
+  rothDone: {},
   nwYears: ["2025", "2026", "2027"],
   nw: {
     cash: [["Checking account", [1900, 2800, null], "Keep about one month of spending here"],
@@ -672,7 +682,8 @@ if (typeof module !== "undefined") module.exports = { DEFAULTS, compute, fvPos, 
       ["k401", "401K + Match", () => "Your employer's match is free money. Here's what it's worth."],
       ["fees", "Fee Drag", () => `Why a 1% advisor fee can quietly cost you ${F.pct0(O.fd[3].lostPct)} of everything you'd have.`],
       ["retire", "Retirement Number", () => "How much is enough, and are you on track? Works at any age."],
-      ["networth", "Net Worth", () => "What you own minus what you owe. Track it once a year."]
+      ["networth", "Net Worth", () => "What you own minus what you owe. Track it once a year."],
+      ["roth", "Open a Roth IRA", () => "Do it today: what to have ready, the steps at Fidelity, and your first $100 invested."]
     ];
     return [
       h("div", { class: "hero" },
@@ -1202,12 +1213,83 @@ if (typeof module !== "undefined") module.exports = { DEFAULTS, compute, fvPos, 
     ];
   });
 
+  /* ---------- OPEN A ROTH IRA ---------- */
+  // a line to tick off; only the tick is saved, in this browser
+  function check(id, title, ...text) {
+    const i = h("input", { type: "checkbox", onchange: () => { S.rothDone[id] = i.checked; recalc(); } });
+    const sync = () => { i.checked = !!(S.rothDone && S.rothDone[id]); };
+    sync(); inputsRefresh.push(sync);
+    return h("label", { class: "ck" }, i, h("div", null, h("b", null, title), h("span", null, ...text)));
+  }
+  const site = (url, text) => h("a", { href: url, target: "_blank", rel: "noopener" }, text);
+  tab("roth", "Open a Roth IRA", "Do this today", () => [
+    card("Why bother with $100?",
+      para("A Roth IRA is a retirement account you own yourself. You put in money you've already paid tax on, it grows, and when you retire you take it all out tax-free. It has nothing to do with your job, so it stays yours when you change jobs."),
+      callout(() => O.years > 0 ? `Starting at age ${S.age} (change it on About You), one $100 deposit grows to about ${money(100 * Math.pow(1 + O.real, O.years))} in today's dollars by age ${S.retAge}. The real win is the open account: adding more later takes a minute.` : "The real win is the open account: adding more later takes a minute."),
+      h("p", { class: "small" }, "That uses the long-run average return on About You. It is not a promise.")),
+    card("First, can you have one?",
+      h("ul", { class: "tips" },
+        h("li", null, h("b", null, "You earned money from work this year"), ", at least as much as you put in. A paycheck, tips or self-employment all count. An allowance, gifts and investment income don't."),
+        h("li", null, h("b", null, "You're 18 or older."), " Under 18 with a job? A parent or other adult opens a ", site("https://www.fidelity.com/retirement-ira/roth-ira-kids", "Roth IRA for Kids"), " and runs it until you're an adult."),
+        h("li", null, h("b", null, "You don't earn too much."), " If you're single and make under $153,000 in 2026, you can put in the full amount."))),
+    card("Have these ready: tick them off",
+      check("ssn", "Your Social Security number", "It's on your card or your W-2. Type it in yourself, only on Fidelity's site."),
+      check("id", "Your driver's license, state ID or passport", "Fidelity may ask for it to prove you're you."),
+      check("contact", "Your legal name, birth date, home address, phone and email", "Use your name exactly as it appears on your bank account. The two have to match."),
+      check("job", "Your job details", "Your employer's name and address, and your job title."),
+      check("bank", "Your bank's ROUTING number and your ACCOUNT number", "Find both in your bank's app, often under \"account details\" or \"direct deposit\", or along the bottom of a check. The routing number has 9 digits and is the bank's address. The account number is yours alone. Checking or savings both work. A debit card number is not what you need."),
+      check("login", "Your bank username and password", "Fidelity may have you sign in to your bank to prove the account is yours."),
+      check("benef", "One person to name as your beneficiary", "That's who gets the money if you die. Have their full name, birth date and address, and their Social Security number if you know it."),
+      check("cash", "$100 in the bank, plus some extra", "Leave a cushion so the transfer doesn't overdraw your account.")),
+    card("The steps",
+      check("s1", "1. Go to Fidelity", "Type fidelity.com into your browser yourself, or use the Fidelity app from the App Store or Google Play. Don't use a link from an ad, text or email."),
+      check("s2", "2. Choose Open an account, then Roth IRA", "Look under Retirement & IRAs. Pick the plain Roth IRA, where you choose the investments. Not Traditional, not Rollover, and not a regular brokerage account. It costs $0 to open and has no minimum."),
+      check("s3", "3. Fill in the form and submit it", "This is where your Social Security number, address and job details go."),
+      check("s4", "4. Make your login safe", "Create a username and a long password you don't use anywhere else. Then turn on two-factor authentication: a code Fidelity asks for so a stolen password isn't enough."),
+      check("s5", "5. Link your checking or savings account", "Choose Transfer, then add a bank account. It usually takes a few minutes. If Fidelity can't confirm your bank right away, it can take 7 to 10 days and they may ask for a photo of a check."),
+      check("s6", "6. Move $100 from your bank to your Roth IRA", "Make it a one-time transfer. If it asks which tax year, pick this year. From January to mid-April you can also choose last year, if you worked last year."),
+      check("s7", "7. INVEST the $100. Don't skip this!", "Your $100 arrives as cash and stays cash until you buy something. Choose Trade, then Mutual funds, and enter a fund. One example is FXAIX, the Fidelity 500 Index Fund: a small piece of about 500 of the biggest US companies, no minimum, and a fee of about 2 cents a year on $100. Enter $100 and submit."),
+      check("s8", "8. Set up an automatic amount every month", "Even $25. Set both the transfer and the investment to repeat, right after payday."),
+      callout(() => "You're done when your Roth IRA shows the fund you bought, not just cash. A mutual fund order fills after the market closes, so look again the next business day.")),
+    card("The rules",
+      table(["Rule", "What it means"], [
+        ["Most you can put in", "$7,500 a year for 2026 and again for 2027 ($8,600 if you're 50 or older). That's the total for all your IRAs together, and never more than you earned that year."],
+        ["Deadline", "You have until the April tax deadline to add money for the year before. For 2026, that's April 15, 2027."],
+        ["Income limit, single", "2026: full amount under $153,000, nothing at $168,000 or more. 2027: full amount under $158,000, nothing at $173,000 or more. In between, you can put in part."],
+        ["Income limit, married filing jointly", "2026: full amount under $242,000, nothing at $252,000 or more. 2027: full amount under $250,000, nothing at $260,000 or more."],
+        ["Taking out what you put in", "Any time, any age, with no tax and no penalty. But money you take out stops growing."],
+        ["Taking out the growth", "Wait until you're 59½ and your first Roth IRA is at least 5 years old, and it's all tax-free. Earlier, you'd usually owe tax plus a 10% penalty. There are exceptions, such as up to $10,000 for a first home."],
+        ["Your 401K", "Separate limits. You can have both. Get your full employer match first."],
+        ["If you put in too much", "Take the extra out by the tax deadline, or pay a 6% penalty every year it stays in. Call Fidelity and they'll help you fix it."],
+        ["At tax time", "Putting money in doesn't lower this year's taxes. The payoff comes later, tax-free."]
+      ], "rules")),
+    card("Stay safe",
+      h("ul", { class: "tips" },
+        h("li", null, h("b", null, "Somebody helping you? You do the typing."), " Never give anyone your Social Security number, passwords or login codes, and don't text or email them, even to someone you trust."),
+        h("li", null, h("b", null, "Fidelity won't call and ask for your password or a login code."), " If someone does, hang up."),
+        h("li", null, h("b", null, "Use your home Wi-Fi or your phone's own connection"), ", not public Wi-Fi."),
+        h("li", null, h("b", null, "Nobody can promise you a return."), " Anyone who does, or who wants you to move the money somewhere \"better\", is running a scam."),
+        h("li", null, h("b", null, "Stuck?"), " Call Fidelity at ", h("a", { href: "tel:+18003433548" }, "800-343-3548"), " or walk into one of their branches. Help is free."))),
+    card("Words you'll see",
+      table(["Word", "In plain English"], [
+        ["Contribution", "Money you put into your IRA."],
+        ["EFT", "Electronic funds transfer: moving money between your bank and Fidelity. Free."],
+        ["Core position (SPAXX)", "Where your cash waits. It earns a little interest, but it is not invested in stocks."],
+        ["Index fund", "One purchase that buys a small piece of hundreds of companies, at very low cost."],
+        ["Ticker", "A fund's short code name, like FXAIX."],
+        ["Expense ratio", "The fund's yearly fee. Lower is better: the Fee Drag tab shows why."]
+      ], "rules")),
+    notes("The ticks on this page are saved in this browser only. This page never asks for your Social Security number or bank numbers. Those go only into Fidelity's own site.",
+      "This guide is not from Fidelity, and their screens and button names can change. Other companies offer Roth IRAs too. FXAIX is an example, not a recommendation. Investments can lose value, especially over a few years.",
+      h("span", null, "Checked December 2026. Limits: IRS notice for 2027 (November 12, 2026) and IRS IRA contribution limits. Withdrawals: IRS Publication 590-B. Account details: ", site("https://www.fidelity.com/retirement/roth-ira", "Fidelity's Roth IRA page"), "."))
+  ]);
+
   /* =================================================== mount */
   const nav = document.getElementById("nav"), main = document.getElementById("main");
   let lastGroup = null;
   TABS.forEach(t => {
     if (t.group !== lastGroup) { nav.append(h("div", { class: "grp" }, t.group)); lastGroup = t.group; }
-    nav.append(h("a", { href: "#" + t.id, "data-id": t.id, onclick: e => { e.preventDefault(); show(t.id); } }, t.nav));
+    nav.append(h("a", { href: "#" + t.id, "data-id": t.id, class: t.id === "roth" ? "must" : "", onclick: e => { e.preventDefault(); show(t.id); } }, t.nav));
     const sec = h("section", { class: "tab", id: "tab-" + t.id });
     if (t.id !== "start") {
       const titles = { about: ["About You", "Set these once and every tab uses them. Put in your real age, pay and savings."],
@@ -1221,7 +1303,8 @@ if (typeof module !== "undefined") module.exports = { DEFAULTS, compute, fvPos, 
         k401: ["Your 401K and the Employer Match", "The only free money you will ever be offered."],
         fees: ["Fee Drag", "Fees are charged on your WHOLE balance, every year. Small percent, huge dollars."],
         retire: ["Your Retirement Number", "How much is enough, and are you on track? Works at any age."],
-        networth: ["Net Worth", "What you own minus what you owe. Track it once a year: the trend matters more than the number."] };
+        networth: ["Net Worth", "What you own minus what you owe. Track it once a year: the trend matters more than the number."],
+        roth: ["Open Your Roth IRA", "The goal: your first $100 in a Roth IRA at Fidelity, and invested. Have everything below ready before you start."] };
       const [tt, sub] = titles[t.id];
       sec.append(h("h1", { class: "t" }, tt), h("p", { class: "sub" }, sub));
     }
